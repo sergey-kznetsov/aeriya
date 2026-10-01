@@ -1,3 +1,8 @@
+/*
+ * Copyright © 2026 Sergey Kuznetsov. All rights reserved.
+ * Licensed under the repository LICENSE; attribution is required for authorized use.
+ * Original source: https://github.com/sergey-kznetsov/aeriya
+ */
 globalThis.AERIA_EXTERNAL_BESTIARY_RECORDS ||= [];
 globalThis.AERIA_EXTERNAL_BESTIARY_RECORDS.push(...`ЭНОА|Додор|1|monstrosity|региональная угроза|ЭНОА|-
 ЭНОА|Мракоглаз|1|monstrosity|региональная угроза|ЭНОА|-

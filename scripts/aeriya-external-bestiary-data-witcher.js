@@ -1,3 +1,8 @@
+/*
+ * Copyright © 2026 Sergey Kuznetsov. All rights reserved.
+ * Licensed under the repository LICENSE; attribution is required for authorized use.
+ * Original source: https://github.com/sergey-kznetsov/aeriya
+ */
 globalThis.AERIA_EXTERNAL_BESTIARY_RECORDS ||= [];
 globalThis.AERIA_EXTERNAL_BESTIARY_RECORDS.push(...`Ведьмак|Накер|1/8|fey|ведьмачье чудовище|Ведьмак|-
 Ведьмак|Утопец|1/8|undead|ведьмачье чудовище|Ведьмак|-

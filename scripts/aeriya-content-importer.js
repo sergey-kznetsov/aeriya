@@ -1,3 +1,8 @@
+/*
+ * Copyright © 2026 Sergey Kuznetsov. All rights reserved.
+ * Licensed under the repository LICENSE; attribution is required for authorized use.
+ * Original source: https://github.com/sergey-kznetsov/aeriya
+ */
 /**
  * Aeria Core — Content Importer v0.3.3
  * World-level importer for Journals, Actors and show-only Scenes.

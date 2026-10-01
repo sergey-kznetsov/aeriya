@@ -1,3 +1,8 @@
+/*
+ * Copyright © 2026 Sergey Kuznetsov. All rights reserved.
+ * Licensed under the repository LICENSE; attribution is required for authorized use.
+ * Original source: https://github.com/sergey-kznetsov/aeriya
+ */
 const MODULE_ID = "aeriya";
 const CALENDAR_SCHEMA = "aeria-calendar-v2";
 const CALENDAR_SETTING = "calendarState";

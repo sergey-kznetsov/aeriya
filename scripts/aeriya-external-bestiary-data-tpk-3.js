@@ -1,3 +1,8 @@
+/*
+ * Copyright © 2026 Sergey Kuznetsov. All rights reserved.
+ * Licensed under the repository LICENSE; attribution is required for authorized use.
+ * Original source: https://github.com/sergey-kznetsov/aeriya
+ */
 globalThis.AERIA_EXTERNAL_BESTIARY_RECORDS ||= [];
 globalThis.AERIA_EXTERNAL_BESTIARY_RECORDS.push(...`ТПК|Шлаковая слизь|18|ooze|Бестия|Металлические слизи|LK
 ТПК|Благодатное смирение|19|celestial|Штурмовик|Семь святых добродетелей|K

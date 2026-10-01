@@ -1,3 +1,8 @@
+/*
+ * Copyright © 2026 Sergey Kuznetsov. All rights reserved.
+ * Licensed under the repository LICENSE; attribution is required for authorized use.
+ * Original source: https://github.com/sergey-kznetsov/aeriya
+ */
 globalThis.AERIA_EXTERNAL_BESTIARY_RECORDS ||= [];
 globalThis.AERIA_EXTERNAL_BESTIARY_RECORDS.push(...`ТПК|Глашатай Разыменования|14|humanoid|Артиллерия|Глашатаи Истинной Речи|K
 ТПК|Драконоподобный жук|14|monstrosity|Бестия|Драконоподобные насекомые|-

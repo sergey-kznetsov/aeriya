@@ -1,3 +1,8 @@
+/*
+ * Copyright © 2026 Sergey Kuznetsov. All rights reserved.
+ * Licensed under the repository LICENSE; attribution is required for authorized use.
+ * Original source: https://github.com/sergey-kznetsov/aeriya
+ */
 globalThis.AERIA_EXTERNAL_BESTIARY_RECORDS ||= [];
 globalThis.AERIA_EXTERNAL_BESTIARY_RECORDS.push(...`ТПК|Энокитаке|5|plant|Бестия|Энокитаке|-
 ТПК|Вирмлинг коричневого дракона|6|dragon|Бестия|Коричневые драконы|-

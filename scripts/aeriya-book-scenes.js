@@ -1,3 +1,8 @@
+/*
+ * Copyright © 2026 Sergey Kuznetsov. All rights reserved.
+ * Licensed under the repository LICENSE; attribution is required for authorized use.
+ * Original source: https://github.com/sergey-kznetsov/aeriya
+ */
 const MODULE_ID = "aeriya";
 const BOOK_SCENES_SCHEMA = "book-scenes-v4";
 const BOOK_SOURCE = "Города и поселения Аэрии";

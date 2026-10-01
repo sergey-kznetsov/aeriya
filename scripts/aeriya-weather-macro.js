@@ -1,3 +1,8 @@
+/*
+ * Copyright © 2026 Sergey Kuznetsov. All rights reserved.
+ * Licensed under the repository LICENSE; attribution is required for authorized use.
+ * Original source: https://github.com/sergey-kznetsov/aeriya
+ */
 const MODULE_ID = "aeriya";
 const WEATHER_MACRO_SCHEMA = "unnatural-weather-v2";
 const WEATHER_MACRO_NAME = "Аэрия: Неестественная погода";
