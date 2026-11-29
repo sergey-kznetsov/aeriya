@@ -38,3 +38,14 @@ test('journal pages matched by import origin, never by display name',()=>{
   local.pages[0].text.content='Custom';
   assert.deepEqual(compareManaged(old,localFields(local,Object.keys(upstream)),upstream).conflicts,['page.abcd.text.content']);
 });
+
+test('native recharge and long-form save ability',()=>{
+ const r=buildActivities('## Действия\n Вопль (перезарядка 6). Одно существо совершает спасбросок Мудрости СЛ 12. При провале испугано.','ghost');
+ const act=Object.values(r.items[0].system.activities)[0];
+ assert.equal(act.type,'save');assert.deepEqual(act.save.ability,['wis']);
+ assert.equal(act.uses.recovery[0].formula,'6');assert.equal(act.consumption.targets[0].type,'activityUses');
+});
+test('unconditional damage immunity and resistance, no conditional vulnerability',()=>{
+ const r=explicitActorFields('## Черты\n Тело. Иммунитет к огню. В полной тьме — уязвим ко всем атакам.\n Рой. Сопротивление дробящему, колющему, рубящему урону.',{subtitle:'Большая аномалия, нейтральная',abilities:{}});
+ assert.deepEqual(r.traits.di.value,['fire']);assert.deepEqual(r.traits.dr.value,['bludgeoning','piercing','slashing']);assert.equal(r.traits.dv,undefined);
+});

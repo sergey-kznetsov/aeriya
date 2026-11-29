@@ -27,7 +27,7 @@ const walk = async dir => {
 const shardNames = {'middle-lands':'Срединные Земли','shadow-shard':'Теневой Осколок','scorching-shard':'Палящий Осколок','all':'Общие материалы','all-shards':'Общие материалы'};
 const regionNames = {'ash-steppe':'Пепельная Степь','black-whisper-forest':'Лес Чёрного Шёпота','icy-limit':'Ледяной Предел','burning-wastes':'Выжженные пустоши','burned-wasteland':'Выжженные пустоши','salt-deserts':'Соляные пустыни','fire-canyons':'Огненные каньоны','underground':'Подземный Предел','common':'Общие','all':'Общие'};
 const types = {'vehicle-reference':'Транспорт — справочник',lore:'Лор и правила мира', 'region-book':'Региональные книги', anomaly:'Аномалии', 'creature-reference':'Особые существа',city:'Города и поселения',region:'Регионы',faction:'Фракции',spirit:'Духи',npc:'НИПы — описания',monster:'Бестиарий — описания',item:'Предметы — описания',ritual:'Обычаи и ритуалы',rolltable:'Таблицы — описания',scene:'Локации — описания',handout:'Книги и материалы',adventure:'Приключения',statblock:'Блоки характеристик'};
-const packTypes = {journals:['JournalEntry','journal','Журналы'],npcs:['Actor','actors','НИПы'],monsters:['Actor','actors','Бестиарий'],tables:['RollTable','tables','Таблицы'],scenes:['Scene','scenes','Карты и сцены'],items:['Item','items','Предметы']};
+const packTypes = {vehicles:['Actor','actors','Транспорт'],journals:['JournalEntry','journal','Журналы'],npcs:['Actor','actors','НИПы'],monsters:['Actor','actors','Бестиарий'],tables:['RollTable','tables','Таблицы'],scenes:['Scene','scenes','Карты и сцены'],items:['Item','items','Предметы']};
 const groups = new Map(), report = {reviewOnly:true,counts:{},duplicates:[],skipped:[],missingMedia:[],source:'edition 2.0 sources and explicitly separated legacy draft content',edition2Cards:0,legacyCards:0};
 function group(kind,shard) {
   shard=shardNames[shard]?shard:'all';
@@ -96,7 +96,8 @@ for(const p of await walk(path.join(root,'content'))){
 // Current source-derived actors. No invented values or legacy attack schema.
 const currentActorRecords=await readJSON('content/edition-2/bestiary/actor-data.json');
 const currentActorKeys=new Set();
-report.activities={features:0,attack:0,save:0,utility:0,manual:0,review:[]};
+report.activities={features:0,attack:0,save:0,utility:0,recharge:0,manual:0,review:[]};
+report.adaptations=[];
 for(const rec of currentActorRecords){
   const kind=rec.kind==='npc'?'npcs':'monsters';
   currentActorKeys.add(rec.shard+'|'+canonical(rec.name));
@@ -106,7 +107,7 @@ for(const rec of currentActorRecords){
   const data={name:rec.name,type:'npc',img:'icons/svg/mystery-man.svg',system:{
     abilities:rec.abilities,
     attributes:{ac:{flat:rec.ac,calc:'flat'},hp:{value:rec.hp,max:rec.hp,formula:rec.formula},movement:rec.movement},
-    details:{cr:rec.cr,type:{value:rec.creatureType},biography:{value:mdToHtml(body,rec.name),public:''}},
+    details:{cr:rec.cr,type:{value:rec.creatureType,custom:rec.creatureType==='custom'?'Аномалия':'',swarm:rec.swarm??''},biography:{value:mdToHtml(body,rec.name),public:''}},
     traits:{size:rec.size}
   },items:[],prototypeToken:{name:rec.name,actorLink:false,texture:{src:'icons/svg/mystery-man.svg'}},flags:{aeriya:{manualActionsRequired:true,sourceFile:rec.sourceFile,originalCreatureType:rec.subtitle,region:rec.region}}};
   const actions=buildActivities(body,rec.source);
@@ -118,15 +119,31 @@ for(const rec of currentActorRecords){
   data.system.skills=extra.skills;
   data.prototypeToken.disposition=rec.kind==='npc'?0:-1;
   data.prototypeToken.bar1={attribute:'attributes.hp'};
-  const sizeGrid={tiny:1,sm:1,med:1,lg:2,huge:3,grg:4};
+  const sizeGrid={tiny:0.5,sm:1,med:1,lg:2,huge:3,grg:4};
   data.prototypeToken.width=data.prototypeToken.height=sizeGrid[rec.size]||1;
   data.flags.aeriya.manualActionsRequired=actions.manual.length>0;
   for(const [k,v] of Object.entries(actions.counts))report.activities[k]+=v;
   if(actions.manual.length)report.activities.review.push({name:rec.name,source:rec.source,actions:actions.manual});
+  if(rec.adaptation){data.flags.aeriya.adaptation=rec.adaptation;report.adaptations.push({name:rec.name,source:rec.source,note:rec.adaptation});}
   add(g,data,[region],rec.source);
   report.missingMedia.push({source:rec.source,name:rec.name,kind:'token/portrait'});
 }
 report.edition2ActorCandidates=currentActorRecords.length;
+// Vehicle data comes from the source card. Unspecified crew/capacity/attributes remain unspecified.
+const vehicleSource='content/edition-2/bestiary/scorching-shard/burning-wastes/creature-19.md';
+const vehicleRef=parseFrontmatter(await read(vehicleSource));
+const vehicleActions=buildActivities(vehicleRef.body,vehicleSource);
+const v={name:vehicleRef.name,type:'vehicle',img:'icons/svg/mystery-man.svg',system:{
+  abilities:{str:{value:22},dex:{value:8}},
+  attributes:{ac:{flat:14,calc:'flat'},hp:{value:85,max:85},movement:{walk:0,fly:60,units:'ft'}},
+  details:{type:'air',biography:{value:mdToHtml(vehicleRef.body,vehicleRef.name),public:''}},
+  traits:{size:'grg',keel:{value:10,units:'m'},beam:{value:6,units:'m'},dimensions:'10 × 6 м'}
+},items:vehicleActions.items,prototypeToken:{name:vehicleRef.name,actorLink:false,width:7,height:4,texture:{src:'icons/svg/mystery-man.svg'},bar1:{attribute:'attributes.hp'},disposition:0},flags:{aeriya:{manualActionsRequired:true,adaptation:'Source gives only STR/DEX; no crew, capacity or additional scores. Ram damage to the vessel and sail damage remain manual.'}}};
+add(group('vehicles','scorching-shard'),v,['Выжженные пустоши'],vehicleSource);
+report.edition2VehicleCandidates=1;
+report.missingMedia.push({source:vehicleSource,name:v.name,kind:'token/portrait'});
+report.adaptations.push({name:v.name,source:vehicleSource,note:'Транспорт D&D 5e; экипаж, вместимость, остальные характеристики не указаны. Условные повреждения и таран требуют ручной проверки.'});
+for(const [k,val] of Object.entries(vehicleActions.counts))report.activities[k]+=val;
 // Existing authored actor statblocks: retain text, never invent missing CR/HP/AC.
 // Action automation is deliberately not generated from the old D&D 5e schema.
 for(const [kind,sources] of [['npcs',NPC_BATCH_PATHS],['monsters',BESTIARY_BATCH_PATHS]]){
@@ -169,7 +186,7 @@ if(await exists(path.join(root,importedManifest))){
     const reg=regionNames[rec.region]||'Без уточнения региона';
     const n=canonical(rec.targetName||rec.name);
     const matches=[];
-    const matchKind=['portrait','token'].includes(rec.kind)?['npcs','monsters']:['journals'];
+    const matchKind=['portrait','token'].includes(rec.kind)?['npcs','monsters','vehicles']:['journals'];
     for(const g of groups.values()){
       if(!matchKind.includes(g.kind))continue;
       if(gShard!=='all'&&g.shard!==gShard)continue;

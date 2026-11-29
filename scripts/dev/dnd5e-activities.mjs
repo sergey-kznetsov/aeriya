@@ -2,8 +2,8 @@
 import crypto from 'node:crypto';
 const id=s=>crypto.createHash('sha256').update(s).digest('hex').slice(0,16);
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const dm=[['колющ','piercing'],['рубящ','slashing'],['дробящ','bludgeoning'],['огн','fire'],['кислот','acid'],['некрот','necrotic'],['психич','psychic'],['молни','lightning'],['электр','lightning'],['яд','poison'],['отрав','poison'],['холод','cold'],['силов','force'],['излуч','radiant'],['звуков','thunder'],['гром','thunder']];
-const ability={сил:'str',лов:'dex',тел:'con',инт:'int',мдр:'wis',муд:'wis',хар:'cha'};
+const dm=[['колющ','piercing'],['рубящ','slashing'],['режущ','slashing'],['прокол','piercing'],['дробящ','bludgeoning'],['огн','fire'],['кислот','acid'],['некрот','necrotic'],['психич','psychic'],['молни','lightning'],['электр','lightning'],['яд','poison'],['отрав','poison'],['холод','cold'],['силов','force'],['излуч','radiant'],['звуков','thunder'],['гром','thunder']];
+const ability={сил:'str',силы:'str',лов:'dex',ловкости:'dex',тел:'con',телосложения:'con',инт:'int',интеллекта:'int',мдр:'wis',муд:'wis',мудрости:'wis',хар:'cha',харизмы:'cha'};
 const ft=v=>String(Math.round(Number(v.replace(',','.'))*10/3));
 const sectionType={'черты':'','особенности':'','действия':'action','бонусные действия':'bonus','бонусное действие':'bonus','реакции':'reaction','реакция':'reaction','легендарные действия':'legendary'};
 function damageParts(text){
@@ -34,7 +34,7 @@ function extract(body){
   return result;
 }
 export function buildActivities(body,key){
-  const items=[],counts={features:0,attack:0,save:0,utility:0,manual:0};const manual=[];
+  const items=[],counts={features:0,attack:0,save:0,utility:0,recharge:0,manual:0};const manual=[];
   for(const [index,f] of extract(body).entries()){
     const itemId=id(key+':feature:'+index+':'+f.name),actId=id(itemId+':activity');
     const text=f.text.replace(/−/g,'-');
@@ -44,11 +44,11 @@ export function buildActivities(body,key){
     // Explicit attack bonus followed by hit text; only immediate hit damage, not conditional riders.
     const hit=text.match(/([+-]\d+)\s*(?:к попаданию|,\s*(?:дист|дальност|досягаемость))/i);
     const hitClause=text.match(/Попадание:\s*([^;.!?]+(?:\.(?=\d))?)/i);
-    const save=text.match(/(?:спасбросок\s+)?(Сил|Лов|Тел|Инт|Мдр|Муд|Хар)\s+СЛ\s*(\d+)/i);
-    if(f.activation&&hit&&hitClause){
-      const simple=hitClause[1].split(/(?:;\s*|,\s*(?:цель|при |если |затем)|\s+и\s+(?:цель|должен|должна|восстанавливает))/i)[0];
+    const save=text.match(/(?:спасбросок\s+)?(Силы|Сил|Ловкости|Лов|Телосложения|Тел|Интеллекта|Инт|Мудрости|Мдр|Муд|Харизмы|Хар)\s+СЛ\s*(\d+)/i);
+    if(f.activation&&hit){
+      const simple=(hitClause?.[1]??'').split(/(?:;\s*|,\s*(?:цель|при |если |затем)|\s+и\s+(?:цель|должен|должна|восстанавливает))/i)[0];
       const parts=damageParts(simple);
-      if(parts.length){
+      {
         const dist=text.match(/(?:дист\.?|дальность|досягаемость)\s*(\d+(?:[,.]\d+)?)\s*м/i);
         const ranged=/дальнобойн|дистанционн|дальняя атака/i.test(text);
         activity={...base,type:'attack',attack:{ability:'none',bonus:hit[1],flat:true,type:{value:ranged?'ranged':'melee',classification:/атака заклинанием/i.test(text)?'spell':'weapon'}},damage:{includeBase:false,parts}};
@@ -66,7 +66,14 @@ export function buildActivities(body,key){
     }
     if(f.activation&&!activity){activity={...base,type:'utility'};counts.utility++;manual.push(f.name);}
     if(activity){
-      // Recharge and secondary effects remain explicit in text pending consumption/condition QA.
+      // Explicit recharge thresholds use native D&D 5e recovery and consumption.
+      const recharge=f.name.match(/перезарядка\s*([2-6])(?:\s*[–−-]\s*6)?/i);
+      if(recharge){
+        activity.uses={max:'1',spent:0,recovery:[{period:'recharge',type:'recoverAll',formula:recharge[1]}]};
+        activity.consumption.targets.push({type:'activityUses',target:'',value:'1'});
+        counts.recharge++;
+      }
+      // Conditional and secondary effects remain explicit in text pending QA.
       system.activities[actId]=activity;
       if(/перезаряд|схвачен|скован|отравлен|состояни|спасбросок|при провале|опрокид|ослеп|оглуш|мультиатак|легендарн|восстанавлива|при попадании|при успехе/i.test(f.name+' '+text)&&!manual.includes(f.name))manual.push(f.name);
     }else counts.features++;
@@ -83,6 +90,25 @@ export function explicitActorFields(body,rec){
     const m=senses.match(rx);if(m)out.attributes.senses[key]=Number(ft(m[1]));
   }
   if(senses)Object.assign(out.attributes.senses,{units:'ft',special:senses});
+  // Only unconditional, explicitly stated damage types. Conditional vulnerabilities stay in the feature text.
+  for(const feature of extract(body)){
+    if(feature.activation)continue;
+    for(const sentence of feature.text.split(/[.;](?:\s|$)/)){
+      const m=sentence.match(/(?:^|\s)(Иммунитет|Сопротивление|Уязвимость)(?:\s+к)?[:\s]+(.+)$/i);
+      if(!m||/\b(?:если|при|кроме|только)\b|немагическ|магическ|в темнот|в полной|в вод|в туман|в огн|от оруж/i.test(m[2]))continue;
+      const parts=m[2].toLowerCase().split(/[,;]|\s+и\s+/);
+      const values=[];
+      for(const part of parts){
+        const word=part.trim().replace(/^урон[ауом]?\s+/,'');
+        const found=dm.find(([prefix])=>word.startsWith(prefix));
+        if(found)values.push(found[1]);
+      }
+      if(!values.length)continue;
+      const key=/иммунитет/i.test(m[1])?'di':/сопротивление/i.test(m[1])?'dr':'dv';
+      out.traits[key]??={value:[],custom:''};
+      out.traits[key].value=[...new Set([...out.traits[key].value,...values])];
+    }
+  }
   const langs=line('Языки');if(langs&&langs!=='—')out.traits.languages={value:[],custom:langs};
   // Keep exact listed skill modifiers as flat bonus corrections relative to ability.
   const skills=line('Навыки');
