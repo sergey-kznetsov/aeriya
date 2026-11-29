@@ -1,5 +1,5 @@
 ---
-type: "spirit"
+type: "anomaly"
 name: "Дух Зеркала (аномалия)"
 shard: "scorching-shard"
 region: "salt-deserts"

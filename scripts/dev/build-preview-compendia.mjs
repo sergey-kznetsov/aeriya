@@ -25,9 +25,9 @@ const walk = async dir => {
 };
 const shardNames = {'middle-lands':'Срединные Земли','shadow-shard':'Теневой Осколок','scorching-shard':'Палящий Осколок','all':'Общие материалы','all-shards':'Общие материалы'};
 const regionNames = {'ash-steppe':'Пепельная Степь','black-whisper-forest':'Лес Чёрного Шёпота','icy-limit':'Ледяной Предел','burning-wastes':'Выжженные пустоши','burned-wasteland':'Выжженные пустоши','salt-deserts':'Соляные пустыни','fire-canyons':'Огненные каньоны','underground':'Подземный Предел','common':'Общие','all':'Общие'};
-const types = {city:'Города и поселения',region:'Регионы',faction:'Фракции',spirit:'Духи',npc:'НИПы — описания',monster:'Бестиарий — описания',item:'Предметы — описания',ritual:'Обычаи и ритуалы',rolltable:'Таблицы — описания',scene:'Локации — описания',handout:'Книги и материалы',adventure:'Приключения',statblock:'Блоки характеристик'};
+const types = {lore:'Лор и правила мира', 'region-book':'Региональные книги', anomaly:'Аномалии', 'creature-reference':'Особые существа',city:'Города и поселения',region:'Регионы',faction:'Фракции',spirit:'Духи',npc:'НИПы — описания',monster:'Бестиарий — описания',item:'Предметы — описания',ritual:'Обычаи и ритуалы',rolltable:'Таблицы — описания',scene:'Локации — описания',handout:'Книги и материалы',adventure:'Приключения',statblock:'Блоки характеристик'};
 const packTypes = {journals:['JournalEntry','journal','Журналы'],npcs:['Actor','actors','НИПы'],monsters:['Actor','actors','Бестиарий'],tables:['RollTable','tables','Таблицы'],scenes:['Scene','scenes','Карты и сцены'],items:['Item','items','Предметы']};
-const groups = new Map(), report = {reviewOnly:true,counts:{},duplicates:[],skipped:[],missingMedia:[],source:'repository legacy content; not yet verified against edition 2.0'};
+const groups = new Map(), report = {reviewOnly:true,counts:{},duplicates:[],skipped:[],missingMedia:[],source:'edition 2.0 sources and explicitly separated legacy draft content',edition2Cards:0,legacyCards:0};
 function group(kind,shard) {
   shard=shardNames[shard]?shard:'all';
   const key=kind+'-'+shard;
@@ -50,7 +50,7 @@ function add(g,doc,parts,source){
   doc._id=id(g.key+':'+source+':'+doc.name);
   doc._key='!'+packTypes[g.kind][1]+'!'+doc._id;
   doc.folder=folder(g,parts);
-  doc.flags={...doc.flags,aeriya:{...doc.flags?.aeriya,sourcePath:source,reviewRequired:true}};
+  doc.flags={...doc.flags,aeriya:{...doc.flags?.aeriya,sourcePath:source,edition:source.startsWith('content/edition-2/')?'2.0':'legacy',reviewRequired:true}};
   for(const field of ['pages','results','items','effects']){
     if(!Array.isArray(doc[field]))continue;
     doc[field]=doc[field].map((p,i)=>{
@@ -70,7 +70,11 @@ for(const p of await walk(path.join(root,'content'))){
   const {fm,body,name}=parseFrontmatter(await read(source));
   if(!fm.type||!fm.name)continue;
   const shard=shardOf(fm,source), region=getRegion(fm,source);
-  add(group('journals',shard),journal(name,body),[types[fm.type]||'Другие материалы',region],source);
+  const edition2=source.startsWith('content/edition-2/');
+  // The new city and spirit reference entirely supersedes old cards; do not silently mix versions.
+  if(!edition2&&(['city','spirit'].includes(fm.type)||source.endsWith('/world-lore-master-guide.md'))){report.skipped.push({source,reason:'superseded by edition 2.0 reference; retained in source history'});continue;}
+  if(edition2)report.edition2Cards++;else report.legacyCards++;
+  add(group('journals',shard),journal(name,body),edition2?[types[fm.type]||'Другие материалы',region]:['Черновые материалы — сверить',types[fm.type]||'Другие материалы',region],source);
   if(fm.type==='rolltable'){
     const die=body.match(/\bd(\d+)\b/i);
     const rows=[...body.matchAll(/^\|\s*(\d+)(?:\s*[-–]\s*(\d+))?\s*\|\s*([^|\n]+)\s*\|\s*$/gm)];
@@ -83,7 +87,7 @@ for(const p of await walk(path.join(root,'content'))){
         results.push({_id:id(source+':result:'+lo),type:'text',description:row[3].trim(),range:[lo,hi],weight:1,drawn:false});
       }
       if(covered.size===size&&results.reduce((n,r)=>n+r.range[1]-r.range[0]+1,0)===size)
-        add(group('tables',shard),{name,formula:'1d'+size,replacement:true,displayRoll:true,results},[region],source);
+        add(group('tables',shard),{name,formula:'1d'+size,replacement:true,displayRoll:true,results},edition2?[region]:['Черновые материалы — сверить',region],source);
       else report.skipped.push({source,reason:'incomplete or overlapping table; journal retained'});
     }
   }
@@ -98,14 +102,14 @@ for(const [kind,sources] of [['npcs',NPC_BATCH_PATHS],['monsters',BESTIARY_BATCH
       const hp=parseMetric(block.markdown,'ХП'), ac=parseMetric(block.markdown,'КД'), cr=parseMetric(block.markdown,'CR','КО','КД опасности');
       if(!/\d/.test(hp)||!/\d/.test(ac)||!/\d/.test(cr)){
         report.skipped.push({source,name:block.name,reason:'missing explicit HP/AC/CR'});
-        add(group('journals',shard),journal(block.name,block.markdown),[kind==='npcs'?'НИПы — описания':'Бестиарий — описания',region],source);
+        add(group('journals',shard),journal(block.name,block.markdown),['Черновые материалы — сверить',kind==='npcs'?'НИПы — описания':'Бестиарий — описания',region],source);
         continue;
       }
       const actor=buildActorData(block,source,fm,null,new Map(),kind==='npcs'?'npc':'bestiary');
       actor.items=[]; // source attacks remain in biography; no fabricated damage or bonuses
       actor.flags.aeriya.manualActionsRequired=true;
       report.missingMedia.push({source,name:block.name,kind:'token/portrait'});
-      add(group(kind,shard),actor,[region],source);
+      add(group(kind,shard),actor,['Черновые материалы — сверить',region],source);
     }
   }
 }
@@ -144,4 +148,5 @@ await fs.writeFile(path.join(target,'module.json'),JSON.stringify(manifest,null,
 await fs.copyFile('LICENSE',path.join(target,'LICENSE'));
 await fs.writeFile(path.join(out,'audit.json'),JSON.stringify(report,null,2));
 console.log(JSON.stringify(report.counts,null,2));
+console.log('Edition 2.0 cards: '+report.edition2Cards+'; legacy draft cards: '+report.legacyCards);
 console.log('Review-only output: '+target);

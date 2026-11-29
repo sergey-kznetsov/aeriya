@@ -1,5 +1,5 @@
 ---
-type: "spirit"
+type: "creature-reference"
 name: "Йормунга (не дух)"
 shard: "shadow-shard"
 region: "icy-limit"
