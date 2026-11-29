@@ -25,7 +25,7 @@ const walk = async dir => {
 };
 const shardNames = {'middle-lands':'Срединные Земли','shadow-shard':'Теневой Осколок','scorching-shard':'Палящий Осколок','all':'Общие материалы','all-shards':'Общие материалы'};
 const regionNames = {'ash-steppe':'Пепельная Степь','black-whisper-forest':'Лес Чёрного Шёпота','icy-limit':'Ледяной Предел','burning-wastes':'Выжженные пустоши','burned-wasteland':'Выжженные пустоши','salt-deserts':'Соляные пустыни','fire-canyons':'Огненные каньоны','underground':'Подземный Предел','common':'Общие','all':'Общие'};
-const types = {lore:'Лор и правила мира', 'region-book':'Региональные книги', anomaly:'Аномалии', 'creature-reference':'Особые существа',city:'Города и поселения',region:'Регионы',faction:'Фракции',spirit:'Духи',npc:'НИПы — описания',monster:'Бестиарий — описания',item:'Предметы — описания',ritual:'Обычаи и ритуалы',rolltable:'Таблицы — описания',scene:'Локации — описания',handout:'Книги и материалы',adventure:'Приключения',statblock:'Блоки характеристик'};
+const types = {'vehicle-reference':'Транспорт — справочник',lore:'Лор и правила мира', 'region-book':'Региональные книги', anomaly:'Аномалии', 'creature-reference':'Особые существа',city:'Города и поселения',region:'Регионы',faction:'Фракции',spirit:'Духи',npc:'НИПы — описания',monster:'Бестиарий — описания',item:'Предметы — описания',ritual:'Обычаи и ритуалы',rolltable:'Таблицы — описания',scene:'Локации — описания',handout:'Книги и материалы',adventure:'Приключения',statblock:'Блоки характеристик'};
 const packTypes = {journals:['JournalEntry','journal','Журналы'],npcs:['Actor','actors','НИПы'],monsters:['Actor','actors','Бестиарий'],tables:['RollTable','tables','Таблицы'],scenes:['Scene','scenes','Карты и сцены'],items:['Item','items','Предметы']};
 const groups = new Map(), report = {reviewOnly:true,counts:{},duplicates:[],skipped:[],missingMedia:[],source:'edition 2.0 sources and explicitly separated legacy draft content',edition2Cards:0,legacyCards:0};
 function group(kind,shard) {
@@ -92,6 +92,25 @@ for(const p of await walk(path.join(root,'content'))){
     }
   }
 }
+// Current source-derived actors. No invented values or legacy attack schema.
+const currentActorRecords=await readJSON('content/edition-2/bestiary/actor-data.json');
+const currentActorKeys=new Set();
+for(const rec of currentActorRecords){
+  const kind=rec.kind==='npc'?'npcs':'monsters';
+  currentActorKeys.add(rec.shard+'|'+canonical(rec.name));
+  const {body}=parseFrontmatter(await read(rec.source));
+  const g=group(kind,rec.shard);
+  const region=regionNames[rec.region]||'Без уточнения региона';
+  const data={name:rec.name,type:'npc',img:'icons/svg/mystery-man.svg',system:{
+    abilities:rec.abilities,
+    attributes:{ac:{flat:rec.ac,calc:'flat'},hp:{value:rec.hp,max:rec.hp,formula:rec.formula},movement:rec.movement},
+    details:{cr:rec.cr,type:{value:rec.creatureType},biography:{value:mdToHtml(body,rec.name),public:''}},
+    traits:{size:rec.size}
+  },items:[],prototypeToken:{name:rec.name,actorLink:false,texture:{src:'icons/svg/mystery-man.svg'}},flags:{aeriya:{manualActionsRequired:true,sourceFile:rec.sourceFile,originalCreatureType:rec.subtitle,region:rec.region}}};
+  add(g,data,[region],rec.source);
+  report.missingMedia.push({source:rec.source,name:rec.name,kind:'token/portrait'});
+}
+report.edition2ActorCandidates=currentActorRecords.length;
 // Existing authored actor statblocks: retain text, never invent missing CR/HP/AC.
 // Action automation is deliberately not generated from the old D&D 5e schema.
 for(const [kind,sources] of [['npcs',NPC_BATCH_PATHS],['monsters',BESTIARY_BATCH_PATHS]]){
@@ -99,6 +118,7 @@ for(const [kind,sources] of [['npcs',NPC_BATCH_PATHS],['monsters',BESTIARY_BATCH
     const {fm,body,name}=parseFrontmatter(await read(source));
     const shard=shardOf(fm,source),region=getRegion(fm,source);
     for(const block of extractH1Blocks(body,name)){
+      if(currentActorKeys.has(shard+'|'+canonical(block.name))){report.skipped.push({source,name:block.name,reason:'superseded by current region source'});continue;}
       const hp=parseMetric(block.markdown,'ХП'), ac=parseMetric(block.markdown,'КД'), cr=parseMetric(block.markdown,'CR','КО','КД опасности');
       if(!/\d/.test(hp)||!/\d/.test(ac)||!/\d/.test(cr)){
         report.skipped.push({source,name:block.name,reason:'missing explicit HP/AC/CR'});

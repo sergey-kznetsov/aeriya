@@ -1,0 +1,3571 @@
+[
+  {
+    "name": "Пепельный падальщик",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "ash-steppe",
+    "source": "content/edition-2/bestiary/shadow-shard/ash-steppe/creature-01.md",
+    "subtitle": "Малый зверь, нейтральный",
+    "cr": 0.125,
+    "ac": 12,
+    "hp": 5,
+    "formula": "2d6-2",
+    "abilities": {
+      "str": {
+        "value": 5
+      },
+      "dex": {
+        "value": 14
+      },
+      "con": {
+        "value": 8
+      },
+      "int": {
+        "value": 3
+      },
+      "wis": {
+        "value": 12
+      },
+      "cha": {
+        "value": 6
+      }
+    },
+    "movement": {
+      "walk": 10,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 50,
+      "swim": 0
+    },
+    "size": "sm",
+    "creatureType": "beast",
+    "sourceFile": "Книга степи.docx"
+  },
+  {
+    "name": "Костяная гадюка",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "ash-steppe",
+    "source": "content/edition-2/bestiary/shadow-shard/ash-steppe/creature-02.md",
+    "subtitle": "Малый зверь, нейтральный",
+    "cr": 0.25,
+    "ac": 13,
+    "hp": 11,
+    "formula": "2d6+4",
+    "abilities": {
+      "str": {
+        "value": 6
+      },
+      "dex": {
+        "value": 16
+      },
+      "con": {
+        "value": 14
+      },
+      "int": {
+        "value": 2
+      },
+      "wis": {
+        "value": 10
+      },
+      "cha": {
+        "value": 3
+      }
+    },
+    "movement": {
+      "walk": 30,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "sm",
+    "creatureType": "beast",
+    "sourceFile": "Книга степи.docx"
+  },
+  {
+    "name": "Пепельный шакал",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "ash-steppe",
+    "source": "content/edition-2/bestiary/shadow-shard/ash-steppe/creature-03.md",
+    "subtitle": "Средний зверь, нейтральный",
+    "cr": 0.5,
+    "ac": 13,
+    "hp": 13,
+    "formula": "2d8+4",
+    "abilities": {
+      "str": {
+        "value": 12
+      },
+      "dex": {
+        "value": 15
+      },
+      "con": {
+        "value": 14
+      },
+      "int": {
+        "value": 3
+      },
+      "wis": {
+        "value": 12
+      },
+      "cha": {
+        "value": 6
+      }
+    },
+    "movement": {
+      "walk": 40,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "med",
+    "creatureType": "beast",
+    "sourceFile": "Книга степи.docx"
+  },
+  {
+    "name": "Ворон-оборотень",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "ash-steppe",
+    "source": "content/edition-2/bestiary/shadow-shard/ash-steppe/creature-04.md",
+    "subtitle": "Средний оборотень, хаотично-злой",
+    "cr": 1,
+    "ac": 12,
+    "hp": 27,
+    "formula": "5d8+5",
+    "abilities": {
+      "str": {
+        "value": 11
+      },
+      "dex": {
+        "value": 15
+      },
+      "con": {
+        "value": 12
+      },
+      "int": {
+        "value": 11
+      },
+      "wis": {
+        "value": 14
+      },
+      "cha": {
+        "value": 10
+      }
+    },
+    "movement": {
+      "walk": 30,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 50,
+      "swim": 0
+    },
+    "size": "med",
+    "creatureType": "humanoid",
+    "sourceFile": "Книга степи.docx"
+  },
+  {
+    "name": "Соляной краб-исполин",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "ash-steppe",
+    "source": "content/edition-2/bestiary/shadow-shard/ash-steppe/creature-05.md",
+    "subtitle": "Большой зверь, нейтральный",
+    "cr": 1,
+    "ac": 15,
+    "hp": 30,
+    "formula": "4d10+8",
+    "abilities": {
+      "str": {
+        "value": 16
+      },
+      "dex": {
+        "value": 8
+      },
+      "con": {
+        "value": 15
+      },
+      "int": {
+        "value": 2
+      },
+      "wis": {
+        "value": 10
+      },
+      "cha": {
+        "value": 3
+      }
+    },
+    "movement": {
+      "walk": 30,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 30
+    },
+    "size": "lg",
+    "creatureType": "beast",
+    "sourceFile": "Книга степи.docx"
+  },
+  {
+    "name": "Пепельная змея",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "ash-steppe",
+    "source": "content/edition-2/bestiary/shadow-shard/ash-steppe/creature-06.md",
+    "subtitle": "Большой элементаль, нейтрально-злой",
+    "cr": 2,
+    "ac": 14,
+    "hp": 45,
+    "formula": "6d10+12",
+    "abilities": {
+      "str": {
+        "value": 14
+      },
+      "dex": {
+        "value": 16
+      },
+      "con": {
+        "value": 15
+      },
+      "int": {
+        "value": 5
+      },
+      "wis": {
+        "value": 12
+      },
+      "cha": {
+        "value": 8
+      }
+    },
+    "movement": {
+      "walk": 40,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "lg",
+    "creatureType": "elemental",
+    "sourceFile": "Книга степи.docx"
+  },
+  {
+    "name": "Песчаный червь (молодой)",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "ash-steppe",
+    "source": "content/edition-2/bestiary/shadow-shard/ash-steppe/creature-07.md",
+    "subtitle": "Большой чудовище, без мировоззрения",
+    "cr": 2,
+    "ac": 15,
+    "hp": 52,
+    "formula": "7d10+14",
+    "abilities": {
+      "str": {
+        "value": 18
+      },
+      "dex": {
+        "value": 8
+      },
+      "con": {
+        "value": 16
+      },
+      "int": {
+        "value": 1
+      },
+      "wis": {
+        "value": 7
+      },
+      "cha": {
+        "value": 3
+      }
+    },
+    "movement": {
+      "walk": 30,
+      "units": "ft",
+      "burrow": 30,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "lg",
+    "creatureType": "monstrosity",
+    "sourceFile": "Книга степи.docx"
+  },
+  {
+    "name": "Блуждающий призрак-солдат",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "ash-steppe",
+    "source": "content/edition-2/bestiary/shadow-shard/ash-steppe/creature-08.md",
+    "subtitle": "Средняя нежить, нейтрально-злой",
+    "cr": 3,
+    "ac": 13,
+    "hp": 39,
+    "formula": "6d8+12",
+    "abilities": {
+      "str": {
+        "value": 12
+      },
+      "dex": {
+        "value": 14
+      },
+      "con": {
+        "value": 15
+      },
+      "int": {
+        "value": 10
+      },
+      "wis": {
+        "value": 12
+      },
+      "cha": {
+        "value": 13
+      }
+    },
+    "movement": {
+      "walk": 30,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 10,
+      "swim": 0
+    },
+    "size": "med",
+    "creatureType": "undead",
+    "sourceFile": "Книга степи.docx"
+  },
+  {
+    "name": "Соляная мумия",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "ash-steppe",
+    "source": "content/edition-2/bestiary/shadow-shard/ash-steppe/creature-09.md",
+    "subtitle": "Средняя нежить, законно-злой",
+    "cr": 3,
+    "ac": 12,
+    "hp": 45,
+    "formula": "6d8+18",
+    "abilities": {
+      "str": {
+        "value": 16
+      },
+      "dex": {
+        "value": 8
+      },
+      "con": {
+        "value": 16
+      },
+      "int": {
+        "value": 6
+      },
+      "wis": {
+        "value": 10
+      },
+      "cha": {
+        "value": 8
+      }
+    },
+    "movement": {
+      "walk": 20,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "med",
+    "creatureType": "undead",
+    "sourceFile": "Книга степи.docx"
+  },
+  {
+    "name": "Голодная тень",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "ash-steppe",
+    "source": "content/edition-2/bestiary/shadow-shard/ash-steppe/creature-10.md",
+    "subtitle": "Средняя нежить, хаотично-злой",
+    "cr": 4,
+    "ac": 14,
+    "hp": 52,
+    "formula": "8d8+16",
+    "abilities": {
+      "str": {
+        "value": 10
+      },
+      "dex": {
+        "value": 18
+      },
+      "con": {
+        "value": 14
+      },
+      "int": {
+        "value": 6
+      },
+      "wis": {
+        "value": 12
+      },
+      "cha": {
+        "value": 14
+      }
+    },
+    "movement": {
+      "walk": 40,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "med",
+    "creatureType": "undead",
+    "sourceFile": "Книга степи.docx"
+  },
+  {
+    "name": "Пепельный вихрь",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "ash-steppe",
+    "source": "content/edition-2/bestiary/shadow-shard/ash-steppe/creature-11.md",
+    "subtitle": "Большой элементаль, нейтральный",
+    "cr": 5,
+    "ac": 15,
+    "hp": 68,
+    "formula": "8d10+24",
+    "abilities": {
+      "str": {
+        "value": 16
+      },
+      "dex": {
+        "value": 18
+      },
+      "con": {
+        "value": 16
+      },
+      "int": {
+        "value": 3
+      },
+      "wis": {
+        "value": 10
+      },
+      "cha": {
+        "value": 6
+      }
+    },
+    "movement": {
+      "walk": 0,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 60,
+      "swim": 0
+    },
+    "size": "lg",
+    "creatureType": "elemental",
+    "sourceFile": "Книга степи.docx"
+  },
+  {
+    "name": "Цепной демон",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "ash-steppe",
+    "source": "content/edition-2/bestiary/shadow-shard/ash-steppe/creature-12.md",
+    "subtitle": "Средний исчадие, законно-злой",
+    "cr": 6,
+    "ac": 16,
+    "hp": 85,
+    "formula": "10d8+40",
+    "abilities": {
+      "str": {
+        "value": 18
+      },
+      "dex": {
+        "value": 14
+      },
+      "con": {
+        "value": 18
+      },
+      "int": {
+        "value": 11
+      },
+      "wis": {
+        "value": 12
+      },
+      "cha": {
+        "value": 13
+      }
+    },
+    "movement": {
+      "walk": 30,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "med",
+    "creatureType": "fiend",
+    "sourceFile": "Книга степи.docx"
+  },
+  {
+    "name": "Стеклянная змея",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "ash-steppe",
+    "source": "content/edition-2/bestiary/shadow-shard/ash-steppe/creature-13.md",
+    "subtitle": "Огромное чудовище, нейтральное",
+    "cr": 7,
+    "ac": 16,
+    "hp": 115,
+    "formula": "10d12+50",
+    "abilities": {
+      "str": {
+        "value": 20
+      },
+      "dex": {
+        "value": 14
+      },
+      "con": {
+        "value": 20
+      },
+      "int": {
+        "value": 8
+      },
+      "wis": {
+        "value": 14
+      },
+      "cha": {
+        "value": 12
+      }
+    },
+    "movement": {
+      "walk": 40,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 40
+    },
+    "size": "huge",
+    "creatureType": "monstrosity",
+    "sourceFile": "Книга степи.docx"
+  },
+  {
+    "name": "Пожиратель Звуков",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "ash-steppe",
+    "source": "content/edition-2/bestiary/shadow-shard/ash-steppe/creature-14.md",
+    "subtitle": "Большая аберрация, нейтрально-злой",
+    "cr": 8,
+    "ac": 16,
+    "hp": 127,
+    "formula": "15d10+45",
+    "abilities": {
+      "str": {
+        "value": 18
+      },
+      "dex": {
+        "value": 16
+      },
+      "con": {
+        "value": 16
+      },
+      "int": {
+        "value": 13
+      },
+      "wis": {
+        "value": 16
+      },
+      "cha": {
+        "value": 10
+      }
+    },
+    "movement": {
+      "walk": 40,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 40,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "lg",
+    "creatureType": "aberration",
+    "sourceFile": "Книга степи.docx"
+  },
+  {
+    "name": "Кровавый дух горы",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "ash-steppe",
+    "source": "content/edition-2/bestiary/shadow-shard/ash-steppe/creature-15.md",
+    "subtitle": "Большой элементаль, нейтральный",
+    "cr": 10,
+    "ac": 17,
+    "hp": 168,
+    "formula": "16d10+80",
+    "abilities": {
+      "str": {
+        "value": 22
+      },
+      "dex": {
+        "value": 10
+      },
+      "con": {
+        "value": 20
+      },
+      "int": {
+        "value": 12
+      },
+      "wis": {
+        "value": 16
+      },
+      "cha": {
+        "value": 15
+      }
+    },
+    "movement": {
+      "walk": 30,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 30,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "lg",
+    "creatureType": "elemental",
+    "sourceFile": "Книга степи.docx"
+  },
+  {
+    "name": "Песчаный Левиафан",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "ash-steppe",
+    "source": "content/edition-2/bestiary/shadow-shard/ash-steppe/creature-16.md",
+    "subtitle": "Колоссальное чудовище, без мировоззрения",
+    "cr": 13,
+    "ac": 18,
+    "hp": 256,
+    "formula": "19d20+57",
+    "abilities": {
+      "str": {
+        "value": 26
+      },
+      "dex": {
+        "value": 8
+      },
+      "con": {
+        "value": 22
+      },
+      "int": {
+        "value": 3
+      },
+      "wis": {
+        "value": 12
+      },
+      "cha": {
+        "value": 8
+      }
+    },
+    "movement": {
+      "walk": 40,
+      "units": "ft",
+      "burrow": 60,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "grg",
+    "creatureType": "monstrosity",
+    "sourceFile": "Книга степи.docx"
+  },
+  {
+    "name": "Дюнный охотник",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "ash-steppe",
+    "source": "content/edition-2/bestiary/shadow-shard/ash-steppe/creature-18.md",
+    "subtitle": "Средний зверь, нейтральный",
+    "cr": 2,
+    "ac": 13,
+    "hp": 26,
+    "formula": "4d8+8",
+    "abilities": {
+      "str": {
+        "value": 15
+      },
+      "dex": {
+        "value": 15
+      },
+      "con": {
+        "value": 14
+      },
+      "int": {
+        "value": 3
+      },
+      "wis": {
+        "value": 13
+      },
+      "cha": {
+        "value": 7
+      }
+    },
+    "movement": {
+      "walk": 50,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "med",
+    "creatureType": "beast",
+    "sourceFile": "Книга степи.docx"
+  },
+  {
+    "name": "Пепельный голем",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "ash-steppe",
+    "source": "content/edition-2/bestiary/shadow-shard/ash-steppe/creature-19.md",
+    "subtitle": "Большой конструкт, без мировоззрения",
+    "cr": 5,
+    "ac": 16,
+    "hp": 95,
+    "formula": "10d10+40",
+    "abilities": {
+      "str": {
+        "value": 20
+      },
+      "dex": {
+        "value": 8
+      },
+      "con": {
+        "value": 18
+      },
+      "int": {
+        "value": 3
+      },
+      "wis": {
+        "value": 10
+      },
+      "cha": {
+        "value": 1
+      }
+    },
+    "movement": {
+      "walk": 30,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "lg",
+    "creatureType": "construct",
+    "sourceFile": "Книга степи.docx"
+  },
+  {
+    "name": "Бронзовый Часозверь (страж)",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "ash-steppe",
+    "source": "content/edition-2/bestiary/shadow-shard/ash-steppe/creature-21.md",
+    "subtitle": "Большой конструкт, законно-нейтральный",
+    "cr": 6,
+    "ac": 17,
+    "hp": 104,
+    "formula": "11d10+44",
+    "abilities": {
+      "str": {
+        "value": 19
+      },
+      "dex": {
+        "value": 12
+      },
+      "con": {
+        "value": 18
+      },
+      "int": {
+        "value": 8
+      },
+      "wis": {
+        "value": 14
+      },
+      "cha": {
+        "value": 5
+      }
+    },
+    "movement": {
+      "walk": 30,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "lg",
+    "creatureType": "construct",
+    "sourceFile": "Книга степи.docx"
+  },
+  {
+    "name": "Тень-имитатор",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "ash-steppe",
+    "source": "content/edition-2/bestiary/shadow-shard/ash-steppe/creature-22.md",
+    "subtitle": "Средняя нежить, хаотично-злой",
+    "cr": 3,
+    "ac": 13,
+    "hp": 33,
+    "formula": "6d8+6",
+    "abilities": {
+      "str": {
+        "value": 8
+      },
+      "dex": {
+        "value": 16
+      },
+      "con": {
+        "value": 13
+      },
+      "int": {
+        "value": 8
+      },
+      "wis": {
+        "value": 10
+      },
+      "cha": {
+        "value": 8
+      }
+    },
+    "movement": {
+      "walk": 40,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "med",
+    "creatureType": "undead",
+    "sourceFile": "Книга степи.docx"
+  },
+  {
+    "name": "Вампирическая летучая мышь",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "black-whisper-forest",
+    "source": "content/edition-2/bestiary/shadow-shard/black-whisper-forest/creature-01.md",
+    "subtitle": "Малый зверь, нейтральный",
+    "cr": 0.25,
+    "ac": 12,
+    "hp": 7,
+    "formula": "2d6",
+    "abilities": {
+      "str": {
+        "value": 5
+      },
+      "dex": {
+        "value": 15
+      },
+      "con": {
+        "value": 10
+      },
+      "int": {
+        "value": 4
+      },
+      "wis": {
+        "value": 12
+      },
+      "cha": {
+        "value": 6
+      }
+    },
+    "movement": {
+      "walk": 10,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 40,
+      "swim": 0
+    },
+    "size": "sm",
+    "creatureType": "beast",
+    "sourceFile": "Книга леса.docx"
+  },
+  {
+    "name": "Шёпоткап",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "black-whisper-forest",
+    "source": "content/edition-2/bestiary/shadow-shard/black-whisper-forest/creature-02.md",
+    "subtitle": "Малый растительный организм, хаотично-нейтральный",
+    "cr": 0.5,
+    "ac": 11,
+    "hp": 13,
+    "formula": "3d6+3",
+    "abilities": {
+      "str": {
+        "value": 6
+      },
+      "dex": {
+        "value": 13
+      },
+      "con": {
+        "value": 12
+      },
+      "int": {
+        "value": 3
+      },
+      "wis": {
+        "value": 10
+      },
+      "cha": {
+        "value": 8
+      }
+    },
+    "movement": {
+      "walk": 10,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "sm",
+    "creatureType": "plant",
+    "sourceFile": "Книга леса.docx"
+  },
+  {
+    "name": "Тень-имитатор",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "black-whisper-forest",
+    "source": "content/edition-2/bestiary/shadow-shard/black-whisper-forest/creature-03.md",
+    "subtitle": "Средняя нежить, хаотично-злой",
+    "cr": 1,
+    "ac": 13,
+    "hp": 22,
+    "formula": "4d8+4",
+    "abilities": {
+      "str": {
+        "value": 8
+      },
+      "dex": {
+        "value": 16
+      },
+      "con": {
+        "value": 12
+      },
+      "int": {
+        "value": 8
+      },
+      "wis": {
+        "value": 10
+      },
+      "cha": {
+        "value": 8
+      }
+    },
+    "movement": {
+      "walk": 40,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "med",
+    "creatureType": "undead",
+    "sourceFile": "Книга леса.docx"
+  },
+  {
+    "name": "Корневая удавка",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "black-whisper-forest",
+    "source": "content/edition-2/bestiary/shadow-shard/black-whisper-forest/creature-04.md",
+    "subtitle": "Большое растение, нейтральное",
+    "cr": 2,
+    "ac": 13,
+    "hp": 30,
+    "formula": "4d10+8",
+    "abilities": {
+      "str": {
+        "value": 18
+      },
+      "dex": {
+        "value": 6
+      },
+      "con": {
+        "value": 14
+      },
+      "int": {
+        "value": 1
+      },
+      "wis": {
+        "value": 10
+      },
+      "cha": {
+        "value": 1
+      }
+    },
+    "movement": {
+      "walk": 0,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "lg",
+    "creatureType": "plant",
+    "sourceFile": "Книга леса.docx"
+  },
+  {
+    "name": "Лесная блуждающая тень",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "black-whisper-forest",
+    "source": "content/edition-2/bestiary/shadow-shard/black-whisper-forest/creature-05.md",
+    "subtitle": "Средняя нежить, хаотично-злой",
+    "cr": 2,
+    "ac": 12,
+    "hp": 16,
+    "formula": "3d8+3",
+    "abilities": {
+      "str": {
+        "value": 6
+      },
+      "dex": {
+        "value": 14
+      },
+      "con": {
+        "value": 13
+      },
+      "int": {
+        "value": 6
+      },
+      "wis": {
+        "value": 10
+      },
+      "cha": {
+        "value": 8
+      }
+    },
+    "movement": {
+      "walk": 40,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "med",
+    "creatureType": "undead",
+    "sourceFile": "Книга леса.docx"
+  },
+  {
+    "name": "Кровавый паук-ткач",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "black-whisper-forest",
+    "source": "content/edition-2/bestiary/shadow-shard/black-whisper-forest/creature-06.md",
+    "subtitle": "Большой зверь, нейтральный",
+    "cr": 3,
+    "ac": 13,
+    "hp": 39,
+    "formula": "6d10+6",
+    "abilities": {
+      "str": {
+        "value": 16
+      },
+      "dex": {
+        "value": 16
+      },
+      "con": {
+        "value": 12
+      },
+      "int": {
+        "value": 2
+      },
+      "wis": {
+        "value": 11
+      },
+      "cha": {
+        "value": 4
+      }
+    },
+    "movement": {
+      "walk": 30,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 30,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "lg",
+    "creatureType": "beast",
+    "sourceFile": "Книга леса.docx"
+  },
+  {
+    "name": "Мутант-полурастение",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "black-whisper-forest",
+    "source": "content/edition-2/bestiary/shadow-shard/black-whisper-forest/creature-07.md",
+    "subtitle": "Средний гуманоид/растение, нейтрально-злой",
+    "cr": 4,
+    "ac": 14,
+    "hp": 52,
+    "formula": "7d8+21",
+    "abilities": {
+      "str": {
+        "value": 17
+      },
+      "dex": {
+        "value": 10
+      },
+      "con": {
+        "value": 16
+      },
+      "int": {
+        "value": 8
+      },
+      "wis": {
+        "value": 12
+      },
+      "cha": {
+        "value": 6
+      }
+    },
+    "movement": {
+      "walk": 30,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "med",
+    "creatureType": "humanoid",
+    "sourceFile": "Книга леса.docx"
+  },
+  {
+    "name": "Голосовой призрак",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "black-whisper-forest",
+    "source": "content/edition-2/bestiary/shadow-shard/black-whisper-forest/creature-08.md",
+    "subtitle": "Средняя нежить, нейтрально-злой",
+    "cr": 4,
+    "ac": 11,
+    "hp": 45,
+    "formula": "10d8",
+    "abilities": {
+      "str": {
+        "value": 1
+      },
+      "dex": {
+        "value": 12
+      },
+      "con": {
+        "value": 10
+      },
+      "int": {
+        "value": 12
+      },
+      "wis": {
+        "value": 14
+      },
+      "cha": {
+        "value": 18
+      }
+    },
+    "movement": {
+      "walk": 0,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "med",
+    "creatureType": "undead",
+    "sourceFile": "Книга леса.docx"
+  },
+  {
+    "name": "Живая Икона",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "black-whisper-forest",
+    "source": "content/edition-2/bestiary/shadow-shard/black-whisper-forest/creature-09.md",
+    "subtitle": "Средний конструкт/растение, законно-нейтральный",
+    "cr": 5,
+    "ac": 15,
+    "hp": 68,
+    "formula": "8d8+32",
+    "abilities": {
+      "str": {
+        "value": 20
+      },
+      "dex": {
+        "value": 6
+      },
+      "con": {
+        "value": 18
+      },
+      "int": {
+        "value": 3
+      },
+      "wis": {
+        "value": 10
+      },
+      "cha": {
+        "value": 6
+      }
+    },
+    "movement": {
+      "walk": 20,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "med",
+    "creatureType": "construct",
+    "sourceFile": "Книга леса.docx"
+  },
+  {
+    "name": "Лесной имитатор-дерево",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "black-whisper-forest",
+    "source": "content/edition-2/bestiary/shadow-shard/black-whisper-forest/creature-10.md",
+    "subtitle": "Огромное чудовище, нейтральное",
+    "cr": 6,
+    "ac": 16,
+    "hp": 95,
+    "formula": "10d12+30",
+    "abilities": {
+      "str": {
+        "value": 22
+      },
+      "dex": {
+        "value": 6
+      },
+      "con": {
+        "value": 16
+      },
+      "int": {
+        "value": 3
+      },
+      "wis": {
+        "value": 10
+      },
+      "cha": {
+        "value": 3
+      }
+    },
+    "movement": {
+      "walk": 10,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "huge",
+    "creatureType": "monstrosity",
+    "sourceFile": "Книга леса.docx"
+  },
+  {
+    "name": "Охотник-тень",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "black-whisper-forest",
+    "source": "content/edition-2/bestiary/shadow-shard/black-whisper-forest/creature-11.md",
+    "subtitle": "Большая нежить, хаотично-злой",
+    "cr": 7,
+    "ac": 14,
+    "hp": 104,
+    "formula": "11d10+44",
+    "abilities": {
+      "str": {
+        "value": 14
+      },
+      "dex": {
+        "value": 18
+      },
+      "con": {
+        "value": 18
+      },
+      "int": {
+        "value": 8
+      },
+      "wis": {
+        "value": 13
+      },
+      "cha": {
+        "value": 12
+      }
+    },
+    "movement": {
+      "walk": 40,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "lg",
+    "creatureType": "undead",
+    "sourceFile": "Книга леса.docx"
+  },
+  {
+    "name": "Корневой Страж Собора",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "black-whisper-forest",
+    "source": "content/edition-2/bestiary/shadow-shard/black-whisper-forest/creature-12.md",
+    "subtitle": "Огромный великан/растение, законно-злой",
+    "cr": 8,
+    "ac": 16,
+    "hp": 138,
+    "formula": "12d12+60",
+    "abilities": {
+      "str": {
+        "value": 24
+      },
+      "dex": {
+        "value": 8
+      },
+      "con": {
+        "value": 20
+      },
+      "int": {
+        "value": 3
+      },
+      "wis": {
+        "value": 10
+      },
+      "cha": {
+        "value": 3
+      }
+    },
+    "movement": {
+      "walk": 30,
+      "units": "ft",
+      "burrow": 30,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "huge",
+    "creatureType": "giant",
+    "sourceFile": "Книга леса.docx"
+  },
+  {
+    "name": "Зеркальный утопленник",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "black-whisper-forest",
+    "source": "content/edition-2/bestiary/shadow-shard/black-whisper-forest/creature-13.md",
+    "subtitle": "Большая нежить, нейтрально-злой",
+    "cr": 9,
+    "ac": 15,
+    "hp": 152,
+    "formula": "16d10+64",
+    "abilities": {
+      "str": {
+        "value": 20
+      },
+      "dex": {
+        "value": 12
+      },
+      "con": {
+        "value": 18
+      },
+      "int": {
+        "value": 10
+      },
+      "wis": {
+        "value": 14
+      },
+      "cha": {
+        "value": 16
+      }
+    },
+    "movement": {
+      "walk": 20,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 60
+    },
+    "size": "lg",
+    "creatureType": "undead",
+    "sourceFile": "Книга леса.docx"
+  },
+  {
+    "name": "Лесной Левиафан",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "black-whisper-forest",
+    "source": "content/edition-2/bestiary/shadow-shard/black-whisper-forest/creature-14.md",
+    "subtitle": "Колоссальное чудовище, нейтральное",
+    "cr": 12,
+    "ac": 18,
+    "hp": 232,
+    "formula": "15d20+75",
+    "abilities": {
+      "str": {
+        "value": 26
+      },
+      "dex": {
+        "value": 6
+      },
+      "con": {
+        "value": 20
+      },
+      "int": {
+        "value": 12
+      },
+      "wis": {
+        "value": 16
+      },
+      "cha": {
+        "value": 10
+      }
+    },
+    "movement": {
+      "walk": 30,
+      "units": "ft",
+      "burrow": 60,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "grg",
+    "creatureType": "monstrosity",
+    "sourceFile": "Книга леса.docx"
+  },
+  {
+    "name": "Говорящее дерево (одержимое)",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "black-whisper-forest",
+    "source": "content/edition-2/bestiary/shadow-shard/black-whisper-forest/creature-16.md",
+    "subtitle": "Огромное растение, хаотично-злой",
+    "cr": 3,
+    "ac": 15,
+    "hp": 35,
+    "formula": "4d12+8",
+    "abilities": {
+      "str": {
+        "value": 20
+      },
+      "dex": {
+        "value": 1
+      },
+      "con": {
+        "value": 15
+      },
+      "int": {
+        "value": 10
+      },
+      "wis": {
+        "value": 14
+      },
+      "cha": {
+        "value": 14
+      }
+    },
+    "movement": {
+      "walk": 0,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "huge",
+    "creatureType": "plant",
+    "sourceFile": "Книга леса.docx"
+  },
+  {
+    "name": "Теневая стая",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "black-whisper-forest",
+    "source": "content/edition-2/bestiary/shadow-shard/black-whisper-forest/creature-17.md",
+    "subtitle": "Большая нежить (рой), хаотично-злой",
+    "cr": 5,
+    "ac": 13,
+    "hp": 60,
+    "formula": "8d10+16",
+    "abilities": {
+      "str": {
+        "value": 9
+      },
+      "dex": {
+        "value": 16
+      },
+      "con": {
+        "value": 14
+      },
+      "int": {
+        "value": 6
+      },
+      "wis": {
+        "value": 10
+      },
+      "cha": {
+        "value": 8
+      }
+    },
+    "movement": {
+      "walk": 30,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "lg",
+    "creatureType": "undead",
+    "sourceFile": "Книга леса.docx"
+  },
+  {
+    "name": "Хранитель Тропы (старый призрак)",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "black-whisper-forest",
+    "source": "content/edition-2/bestiary/shadow-shard/black-whisper-forest/creature-18.md",
+    "subtitle": "Большая нежить, законно-нейтральный",
+    "cr": 6,
+    "ac": 13,
+    "hp": 90,
+    "formula": "12d10+24",
+    "abilities": {
+      "str": {
+        "value": 6
+      },
+      "dex": {
+        "value": 16
+      },
+      "con": {
+        "value": 14
+      },
+      "int": {
+        "value": 14
+      },
+      "wis": {
+        "value": 16
+      },
+      "cha": {
+        "value": 13
+      }
+    },
+    "movement": {
+      "walk": 0,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "lg",
+    "creatureType": "undead",
+    "sourceFile": "Книга леса.docx"
+  },
+  {
+    "name": "Ледяной лемминг-убийца",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "icy-limit",
+    "source": "content/edition-2/bestiary/shadow-shard/icy-limit/creature-01.md",
+    "subtitle": "Крошечный зверь, нейтральный",
+    "cr": 0.25,
+    "ac": 12,
+    "hp": 2,
+    "formula": "1d4",
+    "abilities": {
+      "str": {
+        "value": 2
+      },
+      "dex": {
+        "value": 14
+      },
+      "con": {
+        "value": 10
+      },
+      "int": {
+        "value": 2
+      },
+      "wis": {
+        "value": 10
+      },
+      "cha": {
+        "value": 4
+      }
+    },
+    "movement": {
+      "walk": 30,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "tiny",
+    "creatureType": "beast",
+    "sourceFile": "Книга севера.docx"
+  },
+  {
+    "name": "Снежный пауксгаяр",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "icy-limit",
+    "source": "content/edition-2/bestiary/shadow-shard/icy-limit/creature-02.md",
+    "subtitle": "Средний зверь, нейтральный",
+    "cr": 0.5,
+    "ac": 13,
+    "hp": 16,
+    "formula": "3d8+3",
+    "abilities": {
+      "str": {
+        "value": 12
+      },
+      "dex": {
+        "value": 16
+      },
+      "con": {
+        "value": 12
+      },
+      "int": {
+        "value": 2
+      },
+      "wis": {
+        "value": 10
+      },
+      "cha": {
+        "value": 4
+      }
+    },
+    "movement": {
+      "walk": 30,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 30,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "med",
+    "creatureType": "beast",
+    "sourceFile": "Книга севера.docx"
+  },
+  {
+    "name": "Промёрзший волк",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "icy-limit",
+    "source": "content/edition-2/bestiary/shadow-shard/icy-limit/creature-03.md",
+    "subtitle": "Большой зверь, нейтральный",
+    "cr": 1,
+    "ac": 14,
+    "hp": 22,
+    "formula": "3d10+6",
+    "abilities": {
+      "str": {
+        "value": 15
+      },
+      "dex": {
+        "value": 15
+      },
+      "con": {
+        "value": 15
+      },
+      "int": {
+        "value": 3
+      },
+      "wis": {
+        "value": 12
+      },
+      "cha": {
+        "value": 7
+      }
+    },
+    "movement": {
+      "walk": 40,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "lg",
+    "creatureType": "beast",
+    "sourceFile": "Книга севера.docx"
+  },
+  {
+    "name": "Ледяной фантом",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "icy-limit",
+    "source": "content/edition-2/bestiary/shadow-shard/icy-limit/creature-04.md",
+    "subtitle": "Средняя нежить, хаотично-злой",
+    "cr": 2,
+    "ac": 12,
+    "hp": 22,
+    "formula": "4d8+4",
+    "abilities": {
+      "str": {
+        "value": 1
+      },
+      "dex": {
+        "value": 14
+      },
+      "con": {
+        "value": 12
+      },
+      "int": {
+        "value": 6
+      },
+      "wis": {
+        "value": 10
+      },
+      "cha": {
+        "value": 12
+      }
+    },
+    "movement": {
+      "walk": 30,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "med",
+    "creatureType": "undead",
+    "sourceFile": "Книга севера.docx"
+  },
+  {
+    "name": "Крик-птица",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "icy-limit",
+    "source": "content/edition-2/bestiary/shadow-shard/icy-limit/creature-05.md",
+    "subtitle": "Малый зверь-аномалия, нейтральный",
+    "cr": 2,
+    "ac": 13,
+    "hp": 16,
+    "formula": "3d6+6",
+    "abilities": {
+      "str": {
+        "value": 6
+      },
+      "dex": {
+        "value": 16
+      },
+      "con": {
+        "value": 14
+      },
+      "int": {
+        "value": 5
+      },
+      "wis": {
+        "value": 12
+      },
+      "cha": {
+        "value": 7
+      }
+    },
+    "movement": {
+      "walk": 10,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 60,
+      "swim": 0
+    },
+    "size": "sm",
+    "creatureType": "beast",
+    "sourceFile": "Книга севера.docx"
+  },
+  {
+    "name": "Снежный демон (малый)",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "icy-limit",
+    "source": "content/edition-2/bestiary/shadow-shard/icy-limit/creature-06.md",
+    "subtitle": "Малое исчадие, хаотично-злой",
+    "cr": 3,
+    "ac": 13,
+    "hp": 36,
+    "formula": "5d8+14",
+    "abilities": {
+      "str": {
+        "value": 12
+      },
+      "dex": {
+        "value": 14
+      },
+      "con": {
+        "value": 16
+      },
+      "int": {
+        "value": 6
+      },
+      "wis": {
+        "value": 10
+      },
+      "cha": {
+        "value": 8
+      }
+    },
+    "movement": {
+      "walk": 30,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "sm",
+    "creatureType": "fiend",
+    "sourceFile": "Книга севера.docx"
+  },
+  {
+    "name": "Зеркальный двойник",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "icy-limit",
+    "source": "content/edition-2/bestiary/shadow-shard/icy-limit/creature-07.md",
+    "subtitle": "Средняя нежить, нейтрально-злой",
+    "cr": 4,
+    "ac": 14,
+    "hp": 45,
+    "formula": "6d8+18",
+    "abilities": {
+      "str": {
+        "value": 14
+      },
+      "dex": {
+        "value": 16
+      },
+      "con": {
+        "value": 16
+      },
+      "int": {
+        "value": 8
+      },
+      "wis": {
+        "value": 10
+      },
+      "cha": {
+        "value": 14
+      }
+    },
+    "movement": {
+      "walk": 30,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "med",
+    "creatureType": "undead",
+    "sourceFile": "Книга севера.docx"
+  },
+  {
+    "name": "Тихий охотник",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "icy-limit",
+    "source": "content/edition-2/bestiary/shadow-shard/icy-limit/creature-08.md",
+    "subtitle": "Большое чудовище, нейтральный",
+    "cr": 5,
+    "ac": 15,
+    "hp": 68,
+    "formula": "8d10+24",
+    "abilities": {
+      "str": {
+        "value": 18
+      },
+      "dex": {
+        "value": 16
+      },
+      "con": {
+        "value": 18
+      },
+      "int": {
+        "value": 5
+      },
+      "wis": {
+        "value": 14
+      },
+      "cha": {
+        "value": 6
+      }
+    },
+    "movement": {
+      "walk": 40,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "lg",
+    "creatureType": "monstrosity",
+    "sourceFile": "Книга севера.docx"
+  },
+  {
+    "name": "Ледяной великан (молодой)",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "icy-limit",
+    "source": "content/edition-2/bestiary/shadow-shard/icy-limit/creature-09.md",
+    "subtitle": "Огромный великан, нейтральный",
+    "cr": 6,
+    "ac": 16,
+    "hp": 95,
+    "formula": "10d12+30",
+    "abilities": {
+      "str": {
+        "value": 21
+      },
+      "dex": {
+        "value": 8
+      },
+      "con": {
+        "value": 17
+      },
+      "int": {
+        "value": 8
+      },
+      "wis": {
+        "value": 12
+      },
+      "cha": {
+        "value": 7
+      }
+    },
+    "movement": {
+      "walk": 40,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "huge",
+    "creatureType": "giant",
+    "sourceFile": "Книга севера.docx"
+  },
+  {
+    "name": "Синий тюлень",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "icy-limit",
+    "source": "content/edition-2/bestiary/shadow-shard/icy-limit/creature-10.md",
+    "subtitle": "Большой зверь-аномалия, нейтральный",
+    "cr": 7,
+    "ac": 14,
+    "hp": 95,
+    "formula": "10d10+40",
+    "abilities": {
+      "str": {
+        "value": 18
+      },
+      "dex": {
+        "value": 14
+      },
+      "con": {
+        "value": 18
+      },
+      "int": {
+        "value": 6
+      },
+      "wis": {
+        "value": 16
+      },
+      "cha": {
+        "value": 12
+      }
+    },
+    "movement": {
+      "walk": 20,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 40
+    },
+    "size": "lg",
+    "creatureType": "beast",
+    "sourceFile": "Книга севера.docx"
+  },
+  {
+    "name": "Демон зимы",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "icy-limit",
+    "source": "content/edition-2/bestiary/shadow-shard/icy-limit/creature-11.md",
+    "subtitle": "Большое исчадие, хаотично-злой",
+    "cr": 8,
+    "ac": 17,
+    "hp": 138,
+    "formula": "12d10+72",
+    "abilities": {
+      "str": {
+        "value": 22
+      },
+      "dex": {
+        "value": 10
+      },
+      "con": {
+        "value": 22
+      },
+      "int": {
+        "value": 14
+      },
+      "wis": {
+        "value": 12
+      },
+      "cha": {
+        "value": 14
+      }
+    },
+    "movement": {
+      "walk": 30,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "lg",
+    "creatureType": "fiend",
+    "sourceFile": "Книга севера.docx"
+  },
+  {
+    "name": "Кровавый айсберг (живой)",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "icy-limit",
+    "source": "content/edition-2/bestiary/shadow-shard/icy-limit/creature-12.md",
+    "subtitle": "Колоссальное чудовище/конструкт, нейтральный",
+    "cr": 10,
+    "ac": 18,
+    "hp": 210,
+    "formula": "20d20",
+    "abilities": {
+      "str": {
+        "value": 26
+      },
+      "dex": {
+        "value": 1
+      },
+      "con": {
+        "value": 24
+      },
+      "int": {
+        "value": 5
+      },
+      "wis": {
+        "value": 10
+      },
+      "cha": {
+        "value": 6
+      }
+    },
+    "movement": {
+      "walk": 5,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "grg",
+    "creatureType": "construct",
+    "sourceFile": "Книга севера.docx"
+  },
+  {
+    "name": "Страж Алтаря",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "icy-limit",
+    "source": "content/edition-2/bestiary/shadow-shard/icy-limit/creature-13.md",
+    "subtitle": "Большая нежить/элементаль, законно-нейтральный",
+    "cr": 12,
+    "ac": 18,
+    "hp": 190,
+    "formula": "17d10+102",
+    "abilities": {
+      "str": {
+        "value": 24
+      },
+      "dex": {
+        "value": 12
+      },
+      "con": {
+        "value": 22
+      },
+      "int": {
+        "value": 10
+      },
+      "wis": {
+        "value": 14
+      },
+      "cha": {
+        "value": 8
+      }
+    },
+    "movement": {
+      "walk": 30,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "lg",
+    "creatureType": "elemental",
+    "sourceFile": "Книга севера.docx"
+  },
+  {
+    "name": "Ледяной призрак воина",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "icy-limit",
+    "source": "content/edition-2/bestiary/shadow-shard/icy-limit/creature-14.md",
+    "subtitle": "Средняя нежить, нейтрально-злой",
+    "cr": 3,
+    "ac": 12,
+    "hp": 36,
+    "formula": "8d8",
+    "abilities": {
+      "str": {
+        "value": 1
+      },
+      "dex": {
+        "value": 14
+      },
+      "con": {
+        "value": 10
+      },
+      "int": {
+        "value": 8
+      },
+      "wis": {
+        "value": 12
+      },
+      "cha": {
+        "value": 14
+      }
+    },
+    "movement": {
+      "walk": 30,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "med",
+    "creatureType": "undead",
+    "sourceFile": "Книга севера.docx"
+  },
+  {
+    "name": "Кристальный паразит",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "icy-limit",
+    "source": "content/edition-2/bestiary/shadow-shard/icy-limit/creature-15.md",
+    "subtitle": "Крошечный зверь-аномалия, нейтральный",
+    "cr": 2,
+    "ac": 13,
+    "hp": 7,
+    "formula": "2d4+2",
+    "abilities": {
+      "str": {
+        "value": 2
+      },
+      "dex": {
+        "value": 16
+      },
+      "con": {
+        "value": 12
+      },
+      "int": {
+        "value": 1
+      },
+      "wis": {
+        "value": 8
+      },
+      "cha": {
+        "value": 2
+      }
+    },
+    "movement": {
+      "walk": 10,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 10,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "tiny",
+    "creatureType": "beast",
+    "sourceFile": "Книга севера.docx"
+  },
+  {
+    "name": "Серебристый медведь",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "icy-limit",
+    "source": "content/edition-2/bestiary/shadow-shard/icy-limit/creature-16.md",
+    "subtitle": "Огромный зверь, нейтральный",
+    "cr": 5,
+    "ac": 14,
+    "hp": 76,
+    "formula": "8d12+24",
+    "abilities": {
+      "str": {
+        "value": 22
+      },
+      "dex": {
+        "value": 10
+      },
+      "con": {
+        "value": 16
+      },
+      "int": {
+        "value": 3
+      },
+      "wis": {
+        "value": 12
+      },
+      "cha": {
+        "value": 7
+      }
+    },
+    "movement": {
+      "walk": 50,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "huge",
+    "creatureType": "beast",
+    "sourceFile": "Книга севера.docx"
+  },
+  {
+    "name": "Ледяная горгулья",
+    "kind": "monster",
+    "shard": "shadow-shard",
+    "region": "icy-limit",
+    "source": "content/edition-2/bestiary/shadow-shard/icy-limit/creature-17.md",
+    "subtitle": "Средний элементаль, нейтральный",
+    "cr": 4,
+    "ac": 15,
+    "hp": 52,
+    "formula": "7d8+21",
+    "abilities": {
+      "str": {
+        "value": 14
+      },
+      "dex": {
+        "value": 8
+      },
+      "con": {
+        "value": 16
+      },
+      "int": {
+        "value": 5
+      },
+      "wis": {
+        "value": 10
+      },
+      "cha": {
+        "value": 7
+      }
+    },
+    "movement": {
+      "walk": 20,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 20,
+      "swim": 0
+    },
+    "size": "med",
+    "creatureType": "elemental",
+    "sourceFile": "Книга севера.docx"
+  },
+  {
+    "name": "Стеклянный кактус (ожившая аномалия)",
+    "kind": "monster",
+    "shard": "scorching-shard",
+    "region": "burning-wastes",
+    "source": "content/edition-2/bestiary/scorching-shard/burning-wastes/creature-02.md",
+    "subtitle": "Среднее растение, нейтральное",
+    "cr": 0.5,
+    "ac": 13,
+    "hp": 13,
+    "formula": "2d8+4",
+    "abilities": {
+      "str": {
+        "value": 12
+      },
+      "dex": {
+        "value": 6
+      },
+      "con": {
+        "value": 14
+      },
+      "int": {
+        "value": 1
+      },
+      "wis": {
+        "value": 10
+      },
+      "cha": {
+        "value": 1
+      }
+    },
+    "movement": {
+      "walk": 10,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "med",
+    "creatureType": "plant",
+    "sourceFile": "Книга пустоши.docx"
+  },
+  {
+    "name": "Солнечный призрак",
+    "kind": "monster",
+    "shard": "scorching-shard",
+    "region": "burning-wastes",
+    "source": "content/edition-2/bestiary/scorching-shard/burning-wastes/creature-03.md",
+    "subtitle": "Средняя нежить, нейтрально-злой",
+    "cr": 1,
+    "ac": 11,
+    "hp": 16,
+    "formula": "3d8+3",
+    "abilities": {
+      "str": {
+        "value": 1
+      },
+      "dex": {
+        "value": 12
+      },
+      "con": {
+        "value": 12
+      },
+      "int": {
+        "value": 8
+      },
+      "wis": {
+        "value": 10
+      },
+      "cha": {
+        "value": 14
+      }
+    },
+    "movement": {
+      "walk": 30,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "med",
+    "creatureType": "undead",
+    "sourceFile": "Книга пустоши.docx"
+  },
+  {
+    "name": "Огненный скорпион",
+    "kind": "monster",
+    "shard": "scorching-shard",
+    "region": "burning-wastes",
+    "source": "content/edition-2/bestiary/scorching-shard/burning-wastes/creature-04.md",
+    "subtitle": "Средний зверь, нейтральный",
+    "cr": 1,
+    "ac": 13,
+    "hp": 16,
+    "formula": "3d8+3",
+    "abilities": {
+      "str": {
+        "value": 11
+      },
+      "dex": {
+        "value": 14
+      },
+      "con": {
+        "value": 13
+      },
+      "int": {
+        "value": 1
+      },
+      "wis": {
+        "value": 10
+      },
+      "cha": {
+        "value": 2
+      }
+    },
+    "movement": {
+      "walk": 30,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "med",
+    "creatureType": "beast",
+    "sourceFile": "Книга пустоши.docx"
+  },
+  {
+    "name": "Миражный демон",
+    "kind": "monster",
+    "shard": "scorching-shard",
+    "region": "burning-wastes",
+    "source": "content/edition-2/bestiary/scorching-shard/burning-wastes/creature-06.md",
+    "subtitle": "Среднее исчадие, хаотично-злой",
+    "cr": 2,
+    "ac": 12,
+    "hp": 22,
+    "formula": "4d8+4",
+    "abilities": {
+      "str": {
+        "value": 8
+      },
+      "dex": {
+        "value": 14
+      },
+      "con": {
+        "value": 12
+      },
+      "int": {
+        "value": 12
+      },
+      "wis": {
+        "value": 12
+      },
+      "cha": {
+        "value": 18
+      }
+    },
+    "movement": {
+      "walk": 30,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "med",
+    "creatureType": "fiend",
+    "sourceFile": "Книга пустоши.docx"
+  },
+  {
+    "name": "Лавовый гриб (ожившая аномалия)",
+    "kind": "monster",
+    "shard": "scorching-shard",
+    "region": "burning-wastes",
+    "source": "content/edition-2/bestiary/scorching-shard/burning-wastes/creature-07.md",
+    "subtitle": "Малое растение, нейтральное",
+    "cr": 2,
+    "ac": 9,
+    "hp": 22,
+    "formula": "4d6+8",
+    "abilities": {
+      "str": {
+        "value": 10
+      },
+      "dex": {
+        "value": 2
+      },
+      "con": {
+        "value": 14
+      },
+      "int": {
+        "value": 1
+      },
+      "wis": {
+        "value": 5
+      },
+      "cha": {
+        "value": 1
+      }
+    },
+    "movement": {
+      "walk": 5,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "sm",
+    "creatureType": "plant",
+    "sourceFile": "Книга пустоши.docx"
+  },
+  {
+    "name": "Огненная саламандра",
+    "kind": "monster",
+    "shard": "scorching-shard",
+    "region": "burning-wastes",
+    "source": "content/edition-2/bestiary/scorching-shard/burning-wastes/creature-08.md",
+    "subtitle": "Средний зверь, нейтральный",
+    "cr": 3,
+    "ac": 14,
+    "hp": 36,
+    "formula": "5d8+15",
+    "abilities": {
+      "str": {
+        "value": 14
+      },
+      "dex": {
+        "value": 14
+      },
+      "con": {
+        "value": 16
+      },
+      "int": {
+        "value": 5
+      },
+      "wis": {
+        "value": 10
+      },
+      "cha": {
+        "value": 6
+      }
+    },
+    "movement": {
+      "walk": 30,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "med",
+    "creatureType": "beast",
+    "sourceFile": "Книга пустоши.docx"
+  },
+  {
+    "name": "Солёный червь",
+    "kind": "monster",
+    "shard": "scorching-shard",
+    "region": "burning-wastes",
+    "source": "content/edition-2/bestiary/scorching-shard/burning-wastes/creature-09.md",
+    "subtitle": "Большое чудовище, нейтральное",
+    "cr": 3,
+    "ac": 13,
+    "hp": 39,
+    "formula": "6d10+6",
+    "abilities": {
+      "str": {
+        "value": 16
+      },
+      "dex": {
+        "value": 9
+      },
+      "con": {
+        "value": 13
+      },
+      "int": {
+        "value": 1
+      },
+      "wis": {
+        "value": 7
+      },
+      "cha": {
+        "value": 3
+      }
+    },
+    "movement": {
+      "walk": 30,
+      "units": "ft",
+      "burrow": 30,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "lg",
+    "creatureType": "monstrosity",
+    "sourceFile": "Книга пустоши.docx"
+  },
+  {
+    "name": "Каменная жаба-великан",
+    "kind": "monster",
+    "shard": "scorching-shard",
+    "region": "burning-wastes",
+    "source": "content/edition-2/bestiary/scorching-shard/burning-wastes/creature-10.md",
+    "subtitle": "Большой зверь, нейтральный",
+    "cr": 4,
+    "ac": 14,
+    "hp": 52,
+    "formula": "7d10+14",
+    "abilities": {
+      "str": {
+        "value": 18
+      },
+      "dex": {
+        "value": 6
+      },
+      "con": {
+        "value": 14
+      },
+      "int": {
+        "value": 2
+      },
+      "wis": {
+        "value": 10
+      },
+      "cha": {
+        "value": 3
+      }
+    },
+    "movement": {
+      "walk": 20,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "lg",
+    "creatureType": "beast",
+    "sourceFile": "Книга пустоши.docx"
+  },
+  {
+    "name": "Демон-кузнец (малый)",
+    "kind": "monster",
+    "shard": "scorching-shard",
+    "region": "burning-wastes",
+    "source": "content/edition-2/bestiary/scorching-shard/burning-wastes/creature-11.md",
+    "subtitle": "Среднее исчадие, нейтральный",
+    "cr": 5,
+    "ac": 16,
+    "hp": 68,
+    "formula": "8d8+32",
+    "abilities": {
+      "str": {
+        "value": 18
+      },
+      "dex": {
+        "value": 10
+      },
+      "con": {
+        "value": 18
+      },
+      "int": {
+        "value": 12
+      },
+      "wis": {
+        "value": 12
+      },
+      "cha": {
+        "value": 9
+      }
+    },
+    "movement": {
+      "walk": 30,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "med",
+    "creatureType": "fiend",
+    "sourceFile": "Книга пустоши.docx"
+  },
+  {
+    "name": "Огненный вихрь",
+    "kind": "monster",
+    "shard": "scorching-shard",
+    "region": "burning-wastes",
+    "source": "content/edition-2/bestiary/scorching-shard/burning-wastes/creature-13.md",
+    "subtitle": "Большой элементаль, нейтральный",
+    "cr": 6,
+    "ac": 15,
+    "hp": 85,
+    "formula": "10d10+30",
+    "abilities": {
+      "str": {
+        "value": 16
+      },
+      "dex": {
+        "value": 20
+      },
+      "con": {
+        "value": 16
+      },
+      "int": {
+        "value": 3
+      },
+      "wis": {
+        "value": 10
+      },
+      "cha": {
+        "value": 6
+      }
+    },
+    "movement": {
+      "walk": 0,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 60,
+      "swim": 0
+    },
+    "size": "lg",
+    "creatureType": "elemental",
+    "sourceFile": "Книга пустоши.docx"
+  },
+  {
+    "name": "Мастер Пламени (культист-огнегенази)",
+    "kind": "npc",
+    "shard": "scorching-shard",
+    "region": "burning-wastes",
+    "source": "content/edition-2/bestiary/scorching-shard/burning-wastes/creature-14.md",
+    "subtitle": "Средний гуманоид, нейтрально-злой",
+    "cr": 6,
+    "ac": 14,
+    "hp": 90,
+    "formula": "12d8+36",
+    "abilities": {
+      "str": {
+        "value": 12
+      },
+      "dex": {
+        "value": 16
+      },
+      "con": {
+        "value": 16
+      },
+      "int": {
+        "value": 12
+      },
+      "wis": {
+        "value": 12
+      },
+      "cha": {
+        "value": 16
+      }
+    },
+    "movement": {
+      "walk": 30,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "med",
+    "creatureType": "humanoid",
+    "sourceFile": "Книга пустоши.docx"
+  },
+  {
+    "name": "Соляной Страж Пустошей",
+    "kind": "monster",
+    "shard": "scorching-shard",
+    "region": "burning-wastes",
+    "source": "content/edition-2/bestiary/scorching-shard/burning-wastes/creature-15.md",
+    "subtitle": "Огромный конструкт, нейтральный",
+    "cr": 7,
+    "ac": 17,
+    "hp": 115,
+    "formula": "10d12+50",
+    "abilities": {
+      "str": {
+        "value": 22
+      },
+      "dex": {
+        "value": 6
+      },
+      "con": {
+        "value": 20
+      },
+      "int": {
+        "value": 8
+      },
+      "wis": {
+        "value": 12
+      },
+      "cha": {
+        "value": 5
+      }
+    },
+    "movement": {
+      "walk": 30,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "huge",
+    "creatureType": "construct",
+    "sourceFile": "Книга пустоши.docx"
+  },
+  {
+    "name": "Демон-кузнец (старший)",
+    "kind": "monster",
+    "shard": "scorching-shard",
+    "region": "burning-wastes",
+    "source": "content/edition-2/bestiary/scorching-shard/burning-wastes/creature-16.md",
+    "subtitle": "Большое исчадие, нейтральный",
+    "cr": 8,
+    "ac": 18,
+    "hp": 138,
+    "formula": "12d10+72",
+    "abilities": {
+      "str": {
+        "value": 24
+      },
+      "dex": {
+        "value": 10
+      },
+      "con": {
+        "value": 22
+      },
+      "int": {
+        "value": 16
+      },
+      "wis": {
+        "value": 14
+      },
+      "cha": {
+        "value": 9
+      }
+    },
+    "movement": {
+      "walk": 30,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "lg",
+    "creatureType": "fiend",
+    "sourceFile": "Книга пустоши.docx"
+  },
+  {
+    "name": "Огненный дракон (фрагмент)",
+    "kind": "monster",
+    "shard": "scorching-shard",
+    "region": "burning-wastes",
+    "source": "content/edition-2/bestiary/scorching-shard/burning-wastes/creature-17.md",
+    "subtitle": "Огромный дракон, нейтральный",
+    "cr": 10,
+    "ac": 17,
+    "hp": 184,
+    "formula": "16d12+80",
+    "abilities": {
+      "str": {
+        "value": 22
+      },
+      "dex": {
+        "value": 14
+      },
+      "con": {
+        "value": 20
+      },
+      "int": {
+        "value": 14
+      },
+      "wis": {
+        "value": 14
+      },
+      "cha": {
+        "value": 18
+      }
+    },
+    "movement": {
+      "walk": 0,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 40,
+      "swim": 0
+    },
+    "size": "huge",
+    "creatureType": "dragon",
+    "sourceFile": "Книга пустоши.docx"
+  },
+  {
+    "name": "Соляной Голем",
+    "kind": "monster",
+    "shard": "scorching-shard",
+    "region": "burning-wastes",
+    "source": "content/edition-2/bestiary/scorching-shard/burning-wastes/creature-18.md",
+    "subtitle": "Большой конструкт, нейтральный",
+    "cr": 2,
+    "ac": 14,
+    "hp": 30,
+    "formula": "4d10+8",
+    "abilities": {
+      "str": {
+        "value": 16
+      },
+      "dex": {
+        "value": 6
+      },
+      "con": {
+        "value": 14
+      },
+      "int": {
+        "value": 3
+      },
+      "wis": {
+        "value": 8
+      },
+      "cha": {
+        "value": 1
+      }
+    },
+    "movement": {
+      "walk": 30,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "lg",
+    "creatureType": "construct",
+    "sourceFile": "Книга пустоши.docx"
+  },
+  {
+    "name": "Стеклянный краб",
+    "kind": "monster",
+    "shard": "scorching-shard",
+    "region": "salt-deserts",
+    "source": "content/edition-2/bestiary/scorching-shard/salt-deserts/creature-02.md",
+    "subtitle": "Малый зверь, нейтральный",
+    "cr": 0.25,
+    "ac": 13,
+    "hp": 5,
+    "formula": "2d6-2",
+    "abilities": {
+      "str": {
+        "value": 6
+      },
+      "dex": {
+        "value": 12
+      },
+      "con": {
+        "value": 8
+      },
+      "int": {
+        "value": 1
+      },
+      "wis": {
+        "value": 8
+      },
+      "cha": {
+        "value": 2
+      }
+    },
+    "movement": {
+      "walk": 20,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "sm",
+    "creatureType": "beast",
+    "sourceFile": "Книга соли.docx"
+  },
+  {
+    "name": "Соляная гиена",
+    "kind": "monster",
+    "shard": "scorching-shard",
+    "region": "salt-deserts",
+    "source": "content/edition-2/bestiary/scorching-shard/salt-deserts/creature-03.md",
+    "subtitle": "Средний зверь, нейтральный",
+    "cr": 0.5,
+    "ac": 13,
+    "hp": 11,
+    "formula": "2d8+2",
+    "abilities": {
+      "str": {
+        "value": 13
+      },
+      "dex": {
+        "value": 14
+      },
+      "con": {
+        "value": 12
+      },
+      "int": {
+        "value": 2
+      },
+      "wis": {
+        "value": 12
+      },
+      "cha": {
+        "value": 5
+      }
+    },
+    "movement": {
+      "walk": 40,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "med",
+    "creatureType": "beast",
+    "sourceFile": "Книга соли.docx"
+  },
+  {
+    "name": "Соляной призрак",
+    "kind": "monster",
+    "shard": "scorching-shard",
+    "region": "salt-deserts",
+    "source": "content/edition-2/bestiary/scorching-shard/salt-deserts/creature-04.md",
+    "subtitle": "Средняя нежить, нейтрально-злой",
+    "cr": 1,
+    "ac": 11,
+    "hp": 16,
+    "formula": "3d8+3",
+    "abilities": {
+      "str": {
+        "value": 1
+      },
+      "dex": {
+        "value": 12
+      },
+      "con": {
+        "value": 12
+      },
+      "int": {
+        "value": 8
+      },
+      "wis": {
+        "value": 10
+      },
+      "cha": {
+        "value": 10
+      }
+    },
+    "movement": {
+      "walk": 30,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "med",
+    "creatureType": "undead",
+    "sourceFile": "Книга соли.docx"
+  },
+  {
+    "name": "Миражный демон",
+    "kind": "monster",
+    "shard": "scorching-shard",
+    "region": "salt-deserts",
+    "source": "content/edition-2/bestiary/scorching-shard/salt-deserts/creature-05.md",
+    "subtitle": "Среднее исчадие, хаотично-злой",
+    "cr": 2,
+    "ac": 12,
+    "hp": 22,
+    "formula": "4d8+4",
+    "abilities": {
+      "str": {
+        "value": 8
+      },
+      "dex": {
+        "value": 14
+      },
+      "con": {
+        "value": 12
+      },
+      "int": {
+        "value": 14
+      },
+      "wis": {
+        "value": 12
+      },
+      "cha": {
+        "value": 18
+      }
+    },
+    "movement": {
+      "walk": 30,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "med",
+    "creatureType": "fiend",
+    "sourceFile": "Книга соли.docx"
+  },
+  {
+    "name": "Соляной Голем (малый)",
+    "kind": "monster",
+    "shard": "scorching-shard",
+    "region": "salt-deserts",
+    "source": "content/edition-2/bestiary/scorching-shard/salt-deserts/creature-06.md",
+    "subtitle": "Средний конструкт, нейтральный",
+    "cr": 2,
+    "ac": 13,
+    "hp": 30,
+    "formula": "4d8+12",
+    "abilities": {
+      "str": {
+        "value": 16
+      },
+      "dex": {
+        "value": 6
+      },
+      "con": {
+        "value": 16
+      },
+      "int": {
+        "value": 3
+      },
+      "wis": {
+        "value": 8
+      },
+      "cha": {
+        "value": 1
+      }
+    },
+    "movement": {
+      "walk": 30,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "med",
+    "creatureType": "construct",
+    "sourceFile": "Книга соли.docx"
+  },
+  {
+    "name": "Белый Скорпион",
+    "kind": "monster",
+    "shard": "scorching-shard",
+    "region": "salt-deserts",
+    "source": "content/edition-2/bestiary/scorching-shard/salt-deserts/creature-08.md",
+    "subtitle": "Средний зверь, нейтральный",
+    "cr": 3,
+    "ac": 14,
+    "hp": 36,
+    "formula": "5d8+15",
+    "abilities": {
+      "str": {
+        "value": 12
+      },
+      "dex": {
+        "value": 14
+      },
+      "con": {
+        "value": 16
+      },
+      "int": {
+        "value": 1
+      },
+      "wis": {
+        "value": 10
+      },
+      "cha": {
+        "value": 2
+      }
+    },
+    "movement": {
+      "walk": 30,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "med",
+    "creatureType": "beast",
+    "sourceFile": "Книга соли.docx"
+  },
+  {
+    "name": "Соляной Каракал",
+    "kind": "monster",
+    "shard": "scorching-shard",
+    "region": "salt-deserts",
+    "source": "content/edition-2/bestiary/scorching-shard/salt-deserts/creature-09.md",
+    "subtitle": "Средний зверь, нейтральный",
+    "cr": 4,
+    "ac": 14,
+    "hp": 45,
+    "formula": "7d8+14",
+    "abilities": {
+      "str": {
+        "value": 16
+      },
+      "dex": {
+        "value": 18
+      },
+      "con": {
+        "value": 14
+      },
+      "int": {
+        "value": 4
+      },
+      "wis": {
+        "value": 14
+      },
+      "cha": {
+        "value": 6
+      }
+    },
+    "movement": {
+      "walk": 40,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "med",
+    "creatureType": "beast",
+    "sourceFile": "Книга соли.docx"
+  },
+  {
+    "name": "Дух Зеркала (проявленный)",
+    "kind": "monster",
+    "shard": "scorching-shard",
+    "region": "salt-deserts",
+    "source": "content/edition-2/bestiary/scorching-shard/salt-deserts/creature-10.md",
+    "subtitle": "Средняя нежить/аномалия, нейтральная",
+    "cr": 4,
+    "ac": 13,
+    "hp": 45,
+    "formula": "10d8",
+    "abilities": {
+      "str": {
+        "value": 1
+      },
+      "dex": {
+        "value": 16
+      },
+      "con": {
+        "value": 10
+      },
+      "int": {
+        "value": 10
+      },
+      "wis": {
+        "value": 14
+      },
+      "cha": {
+        "value": 16
+      }
+    },
+    "movement": {
+      "walk": 30,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "med",
+    "creatureType": "undead",
+    "sourceFile": "Книга соли.docx"
+  },
+  {
+    "name": "Соляной Страж",
+    "kind": "monster",
+    "shard": "scorching-shard",
+    "region": "salt-deserts",
+    "source": "content/edition-2/bestiary/scorching-shard/salt-deserts/creature-11.md",
+    "subtitle": "Огромный конструкт, нейтральный",
+    "cr": 7,
+    "ac": 17,
+    "hp": 115,
+    "formula": "10d12+50",
+    "abilities": {
+      "str": {
+        "value": 22
+      },
+      "dex": {
+        "value": 6
+      },
+      "con": {
+        "value": 20
+      },
+      "int": {
+        "value": 10
+      },
+      "wis": {
+        "value": 14
+      },
+      "cha": {
+        "value": 5
+      }
+    },
+    "movement": {
+      "walk": 30,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "huge",
+    "creatureType": "construct",
+    "sourceFile": "Книга соли.docx"
+  },
+  {
+    "name": "Охотница-Солегрыз (старший воин)",
+    "kind": "npc",
+    "shard": "scorching-shard",
+    "region": "salt-deserts",
+    "source": "content/edition-2/bestiary/scorching-shard/salt-deserts/creature-13.md",
+    "subtitle": "Средний гуманоид, нейтральный",
+    "cr": 5,
+    "ac": 16,
+    "hp": 71,
+    "formula": "11d8+22",
+    "abilities": {
+      "str": {
+        "value": 16
+      },
+      "dex": {
+        "value": 14
+      },
+      "con": {
+        "value": 14
+      },
+      "int": {
+        "value": 12
+      },
+      "wis": {
+        "value": 16
+      },
+      "cha": {
+        "value": 8
+      }
+    },
+    "movement": {
+      "walk": 30,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "med",
+    "creatureType": "humanoid",
+    "sourceFile": "Книга соли.docx"
+  },
+  {
+    "name": "Хранитель Пещер (следопыт)",
+    "kind": "npc",
+    "shard": "scorching-shard",
+    "region": "salt-deserts",
+    "source": "content/edition-2/bestiary/scorching-shard/salt-deserts/creature-14.md",
+    "subtitle": "Средний гуманоид, нейтрально-добрый",
+    "cr": 4,
+    "ac": 14,
+    "hp": 52,
+    "formula": "8d8+16",
+    "abilities": {
+      "str": {
+        "value": 12
+      },
+      "dex": {
+        "value": 16
+      },
+      "con": {
+        "value": 14
+      },
+      "int": {
+        "value": 14
+      },
+      "wis": {
+        "value": 16
+      },
+      "cha": {
+        "value": 8
+      }
+    },
+    "movement": {
+      "walk": 30,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "med",
+    "creatureType": "humanoid",
+    "sourceFile": "Книга соли.docx"
+  },
+  {
+    "name": "Демон соляного тумана",
+    "kind": "monster",
+    "shard": "scorching-shard",
+    "region": "salt-deserts",
+    "source": "content/edition-2/bestiary/scorching-shard/salt-deserts/creature-15.md",
+    "subtitle": "Большое исчадие, хаотично-злое",
+    "cr": 6,
+    "ac": 14,
+    "hp": 85,
+    "formula": "10d10+30",
+    "abilities": {
+      "str": {
+        "value": 16
+      },
+      "dex": {
+        "value": 18
+      },
+      "con": {
+        "value": 16
+      },
+      "int": {
+        "value": 4
+      },
+      "wis": {
+        "value": 10
+      },
+      "cha": {
+        "value": 8
+      }
+    },
+    "movement": {
+      "walk": 0,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 40,
+      "swim": 0
+    },
+    "size": "lg",
+    "creatureType": "fiend",
+    "sourceFile": "Книга соли.docx"
+  },
+  {
+    "name": "Зеркальный Страж (аномалия Глаза)",
+    "kind": "monster",
+    "shard": "scorching-shard",
+    "region": "salt-deserts",
+    "source": "content/edition-2/bestiary/scorching-shard/salt-deserts/creature-16.md",
+    "subtitle": "Большая аномалия/нежить, нейтральная",
+    "cr": 8,
+    "ac": 16,
+    "hp": 138,
+    "formula": "12d10+72",
+    "abilities": {
+      "str": {
+        "value": 22
+      },
+      "dex": {
+        "value": 10
+      },
+      "con": {
+        "value": 22
+      },
+      "int": {
+        "value": 6
+      },
+      "wis": {
+        "value": 10
+      },
+      "cha": {
+        "value": 4
+      }
+    },
+    "movement": {
+      "walk": 30,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "lg",
+    "creatureType": "undead",
+    "sourceFile": "Книга соли.docx"
+  },
+  {
+    "name": "Соляной великан (молодой)",
+    "kind": "monster",
+    "shard": "scorching-shard",
+    "region": "salt-deserts",
+    "source": "content/edition-2/bestiary/scorching-shard/salt-deserts/creature-17.md",
+    "subtitle": "Огромный великан, нейтральный",
+    "cr": 7,
+    "ac": 16,
+    "hp": 115,
+    "formula": "10d12+50",
+    "abilities": {
+      "str": {
+        "value": 23
+      },
+      "dex": {
+        "value": 8
+      },
+      "con": {
+        "value": 21
+      },
+      "int": {
+        "value": 8
+      },
+      "wis": {
+        "value": 12
+      },
+      "cha": {
+        "value": 7
+      }
+    },
+    "movement": {
+      "walk": 40,
+      "units": "ft",
+      "burrow": 0,
+      "climb": 0,
+      "fly": 0,
+      "swim": 0
+    },
+    "size": "huge",
+    "creatureType": "giant",
+    "sourceFile": "Книга соли.docx"
+  }
+]
