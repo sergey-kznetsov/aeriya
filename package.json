@@ -8,6 +8,6 @@
     "preview:check": "node --check scripts/dev/build-preview-compendia.mjs && node --check scripts/dev/legacy-parser.mjs"
   },
   "devDependencies": {
-    "@foundryvtt/foundryvtt-cli": "0.0.6"
+    "@foundryvtt/foundryvtt-cli": "git+https://github.com/foundryvtt/foundryvtt-cli.git#99a5ecf436ccf076f0156ed0a7f9f77e3a21b803"
   }
 }
