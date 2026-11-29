@@ -113,6 +113,57 @@ for(const [kind,sources] of [['npcs',NPC_BATCH_PATHS],['monsters',BESTIARY_BATCH
     }
   }
 }
+// Approved donor images only. Relative paths, real image files and explicit scope are required.
+const importedManifest='assets/manifests/imported-media.json';
+const approvedImages=[];
+if(await exists(path.join(root,importedManifest))){
+  const donor=await readJSON(importedManifest);
+  report.mediaReview={candidates:donor.images?.length??0,unapproved:0,copied:0,unmatched:[],ambiguous:[],otherFiles:donor.otherFiles?.length??0,errors:donor.errors??[]};
+  const mediaRoot=await fs.realpath(path.join(root,'assets'));
+  for(const rec of donor.images??[]){
+    if(rec.approved!==true){report.mediaReview.unapproved++;continue;}
+    const relative=String(rec.path??'');
+    if(!/^assets\/imported\/[\w/-]+\.webp$/.test(relative)||relative.split('/').includes('..'))throw new Error('Invalid asset path '+relative);
+    if(!Number.isInteger(rec.width)||!Number.isInteger(rec.height)||rec.width<=0||rec.height<=0)throw new Error('Invalid asset dimensions '+relative);
+    const actual=await fs.realpath(path.join(root,relative));
+    if(!actual.startsWith(mediaRoot+path.sep))throw new Error('Asset escapes directory '+relative);
+    const dst=path.join(target,relative);await fs.mkdir(path.dirname(dst),{recursive:true});await fs.copyFile(actual,dst);
+    const src='modules/aeriya/'+relative;
+    const gShard=shardNames[rec.shard]?rec.shard:'all';
+    const reg=regionNames[rec.region]||'Без уточнения региона';
+    const n=canonical(rec.targetName||rec.name);
+    const matches=[];
+    const matchKind=['portrait','token'].includes(rec.kind)?['npcs','monsters']:['journals'];
+    for(const g of groups.values()){
+      if(!matchKind.includes(g.kind))continue;
+      if(gShard!=='all'&&g.shard!==gShard)continue;
+      for(const doc of g.docs){
+        if(canonical(doc.name)!==n)continue;
+        if(rec.targetSource&&doc.flags.aeriya.sourcePath!==rec.targetSource)continue;
+        if(rec.targetRegion&& !doc.flags.aeriya.sourcePath.includes('/'+rec.targetRegion+'/'))continue;
+        matches.push(doc);
+      }
+    }
+    if(['portrait','token'].includes(rec.kind)){
+      if(matches.length===1){
+        const doc=matches[0];
+        if(rec.kind==='portrait')doc.img=src;
+        else doc.prototypeToken={...doc.prototypeToken,texture:{...doc.prototypeToken?.texture,src}};
+      }else report.mediaReview[matches.length?'ambiguous':'unmatched'].push({name:rec.name,kind:rec.kind,path:relative,matches:matches.map(d=>d.name)});
+    }else if(!['battle-map','region-map','map'].includes(rec.kind)){
+      if(matches.length===1){
+        const doc=matches[0],pid=id(doc._id+':image:'+rec.id);
+        if(!doc.pages.some(p=>p._id===pid))doc.pages.push({_id:pid,_key:'!journal.pages!'+doc._id+'.'+pid,name:'Иллюстрация — '+rec.name,type:'image',src});
+      }else report.mediaReview[matches.length?'ambiguous':'unmatched'].push({name:rec.name,kind:rec.kind,path:relative,matches:matches.map(d=>d.name)});
+    }
+    if(['battle-map','region-map','map','city-scene'].includes(rec.kind)){
+      const tactical=rec.kind==='battle-map';
+      add(group('scenes',gShard),{name:rec.name,background:{src},width:rec.width,height:rec.height,padding:0,grid:{type:0,size:100,distance:5,units:'ft'},tokenVision:tactical,fogExploration:tactical,navigation:false,flags:{aeriya:{tacticalMap:tactical,needsGridAndWalls:tactical}}},[tactical?'Боевые карты':rec.kind==='city-scene'?'Иллюстрации локаций':'Карты мира и регионов',reg],'assets/imported/'+rec.id);
+    }
+    approvedImages.push(rec);report.mediaReview.copied++;
+  }
+}
+report.approvedMedia=approvedImages.length;
 const media=await readJSON('assets/manifests/old-world-assets.json');
 for(const rec of media.cityScenes??[]){
   const relative=String(rec.path??'').replace(/^modules\/aeriya\//,'');
