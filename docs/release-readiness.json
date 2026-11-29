@@ -1,0 +1,10 @@
+{
+  "version": "0.4.3",
+  "approved": false,
+  "foundry13Tested": false,
+  "dnd5eTested": false,
+  "contentReviewed": false,
+  "mediaReviewed": false,
+  "distributionRightsReviewed": false,
+  "note": "Never mark true before real tests and review. Preview builds cannot be promoted merely by changing these booleans."
+}

@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "preview:build": "node scripts/dev/build-preview-compendia.mjs",
-    "preview:check": "node --check scripts/dev/build-preview-compendia.mjs && node --check scripts/dev/legacy-parser.mjs && node --check scripts/aeriya-manager.mjs && node --check scripts/manager-sync.mjs && node --test scripts/dev/compendium.test.mjs"
+    "preview:check": "node --check scripts/dev/build-preview-compendia.mjs && node --check scripts/dev/legacy-parser.mjs && node --check scripts/aeriya-manager.mjs && node --check scripts/manager-sync.mjs && node --test scripts/dev/compendium.test.mjs && node --check scripts/dev/prepare-release.mjs",
+    "preview:package": "node scripts/dev/prepare-release.mjs",
+    "release:package": "node scripts/dev/prepare-release.mjs --release"
   },
   "devDependencies": {
     "@foundryvtt/foundryvtt-cli": "git+https://github.com/foundryvtt/foundryvtt-cli.git#99a5ecf436ccf076f0156ed0a7f9f77e3a21b803"

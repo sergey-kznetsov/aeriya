@@ -16,10 +16,11 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm run preview:check
       - run: npm run preview:build
+      - run: npm run preview:package
       - uses: actions/upload-artifact@v4
         with:
           name: aeriya-foundry13-preview
           path: |
-            build/preview/aeriya/
-            build/preview/audit.json
+            build/distribution/aeriya-*-preview.zip
+            build/distribution/audit.json
           if-no-files-found: error

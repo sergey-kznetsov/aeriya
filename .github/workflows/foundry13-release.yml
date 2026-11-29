@@ -1,0 +1,41 @@
+name: Aeriya stable distribution
+on:
+  push:
+    tags: ['aeriya-v*']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm run preview:check
+      - run: npm run preview:build
+      - run: npm run release:package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aeriya-release-assets
+          path: |
+            build/distribution/module.json
+            build/distribution/module.zip
+          if-no-files-found: error
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: aeriya-release-assets
+          path: release
+      - name: Publish verified release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" release/module.json release/module.zip --verify-tag --title "$GITHUB_REF_NAME" --generate-notes --latest
