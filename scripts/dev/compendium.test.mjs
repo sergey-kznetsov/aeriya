@@ -1,0 +1,24 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {buildActivities,explicitActorFields} from './dnd5e-activities.mjs';
+import {compareManaged,managedFields} from '../manager-sync.mjs';
+test('flat hit bonus and damage without double proficiency',()=>{
+  const result=buildActivities('## Черты\n\n Зоркость. Преимущество на проверки.\n\n## Действия\n\n Клюв. +4 к попаданию, дист. 1,5 м, цель одна. Попадание: 4 (1к4+2) колющего урона.','bird');
+  assert.equal(result.items.length,2);
+  const a=Object.values(result.items[1].system.activities)[0];
+  assert.equal(a.attack.bonus,'+4');assert.equal(a.attack.flat,true);
+  assert.equal(a.damage.parts[0].custom.formula,'1d4+2');assert.equal(a.range.value,'5');
+});
+test('save and conditional effects retain manual review',()=>{
+  const r=buildActivities('## Действия\n Споровый выброс (перезарядка 5–6). Конус 3 м — спасбросок Тел СЛ 11, при провале 5 (2к4) урона ядом и отравлены.','mushroom');
+  const a=Object.values(r.items[0].system.activities)[0];
+  assert.equal(a.type,'save');assert.deepEqual(a.save.ability,['con']);assert.equal(a.save.dc.formula,'11');assert.equal(a.damage.parts[0].types[0],'poison');assert.equal(r.manual.length,1);
+});
+test('never overwrite local edits, new fields or HP',()=>{
+  assert.deepEqual(compareManaged({name:'Old',img:'a'},{name:'Custom',img:'a'},{name:'New',img:'b',hp:5}),{changes:['img'],conflicts:['name']});
+  assert.deepEqual(managedFields('Actor',{name:'X',img:'icons/svg/mystery-man.svg',system:{attributes:{hp:{value:1}},details:{biography:{value:'text'}}}}),{name:'X','system.details.biography.value':'text'});
+});
+test('parse original senses and skill total',()=>{
+  const r=explicitActorFields(' Навыки                    Внимательность +3\n Чувства                   тёмное зрение 18 м, пасс. 13\n Языки                     Общий',{subtitle:'Малый зверь, нейтральный',abilities:{wis:{value:12}}});
+  assert.equal(r.attributes.senses.darkvision,60);assert.equal(r.skills.prc.bonuses.check,'2');assert.equal(r.traits.languages.custom,'Общий');
+});

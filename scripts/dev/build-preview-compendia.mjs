@@ -2,6 +2,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { buildActivities, explicitActorFields } from './dnd5e-activities.mjs';
 import { compilePack, extractPack } from '@foundryvtt/foundryvtt-cli';
 import { parseFrontmatter, extractH1Blocks, parseMetric, mdToHtml, buildActorData, actorFolderPath, NPC_BATCH_PATHS, BESTIARY_BATCH_PATHS } from './legacy-parser.mjs';
 const root = process.cwd();
@@ -95,6 +96,7 @@ for(const p of await walk(path.join(root,'content'))){
 // Current source-derived actors. No invented values or legacy attack schema.
 const currentActorRecords=await readJSON('content/edition-2/bestiary/actor-data.json');
 const currentActorKeys=new Set();
+report.activities={features:0,attack:0,save:0,utility:0,manual:0,review:[]};
 for(const rec of currentActorRecords){
   const kind=rec.kind==='npc'?'npcs':'monsters';
   currentActorKeys.add(rec.shard+'|'+canonical(rec.name));
@@ -107,6 +109,20 @@ for(const rec of currentActorRecords){
     details:{cr:rec.cr,type:{value:rec.creatureType},biography:{value:mdToHtml(body,rec.name),public:''}},
     traits:{size:rec.size}
   },items:[],prototypeToken:{name:rec.name,actorLink:false,texture:{src:'icons/svg/mystery-man.svg'}},flags:{aeriya:{manualActionsRequired:true,sourceFile:rec.sourceFile,originalCreatureType:rec.subtitle,region:rec.region}}};
+  const actions=buildActivities(body,rec.source);
+  const extra=explicitActorFields(body,rec);
+  data.items=actions.items;
+  Object.assign(data.system.attributes,extra.attributes);
+  Object.assign(data.system.details,extra.details);
+  Object.assign(data.system.traits,extra.traits);
+  data.system.skills=extra.skills;
+  data.prototypeToken.disposition=rec.kind==='npc'?0:-1;
+  data.prototypeToken.bar1={attribute:'attributes.hp'};
+  const sizeGrid={tiny:1,sm:1,med:1,lg:2,huge:3,grg:4};
+  data.prototypeToken.width=data.prototypeToken.height=sizeGrid[rec.size]||1;
+  data.flags.aeriya.manualActionsRequired=actions.manual.length>0;
+  for(const [k,v] of Object.entries(actions.counts))report.activities[k]+=v;
+  if(actions.manual.length)report.activities.review.push({name:rec.name,source:rec.source,actions:actions.manual});
   add(g,data,[region],rec.source);
   report.missingMedia.push({source:rec.source,name:rec.name,kind:'token/portrait'});
 }
@@ -184,6 +200,7 @@ if(await exists(path.join(root,importedManifest))){
   }
 }
 report.approvedMedia=approvedImages.length;
+for(const g of groups.values())if(g.kind==='scenes')for(const d of g.docs)if(d.flags.aeriya.sourcePath.startsWith('assets/imported/'))d.flags.aeriya.edition='approved-media';
 const media=await readJSON('assets/manifests/old-world-assets.json');
 for(const rec of media.cityScenes??[]){
   const relative=String(rec.path??'').replace(/^modules\/aeriya\//,'');
@@ -217,7 +234,10 @@ for(const g of groups.values()){
 manifest.packFolders=[{name:'Аэрия — предварительная сборка',sorting:'a',folders:[...folders].map(([shard,packs])=>({name:shardNames[shard],sorting:'a',packs}))}];
 await fs.writeFile(path.join(target,'module.json'),JSON.stringify(manifest,null,2));
 await fs.copyFile('LICENSE',path.join(target,'LICENSE'));
+await fs.mkdir(path.join(target,'scripts'),{recursive:true});
+for(const p of ['aeriya-manager.mjs','manager-sync.mjs'])await fs.copyFile(path.join(root,'scripts',p),path.join(target,'scripts',p));
 await fs.writeFile(path.join(out,'audit.json'),JSON.stringify(report,null,2));
 console.log(JSON.stringify(report.counts,null,2));
+console.log('Activity audit: '+JSON.stringify(Object.fromEntries(Object.entries(report.activities).filter(([k])=>k!=='review'))));
 console.log('Edition 2.0 cards: '+report.edition2Cards+'; legacy draft cards: '+report.legacyCards);
 console.log('Review-only output: '+target);
