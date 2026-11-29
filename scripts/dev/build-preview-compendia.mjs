@@ -237,6 +237,7 @@ await fs.copyFile('LICENSE',path.join(target,'LICENSE'));
 await fs.mkdir(path.join(target,'scripts'),{recursive:true});
 for(const p of ['aeriya-manager.mjs','manager-sync.mjs'])await fs.copyFile(path.join(root,'scripts',p),path.join(target,'scripts',p));
 await fs.writeFile(path.join(out,'audit.json'),JSON.stringify(report,null,2));
+await fs.copyFile(path.join(out,'audit.json'),path.join(target,'audit.json'));
 console.log(JSON.stringify(report.counts,null,2));
 console.log('Activity audit: '+JSON.stringify(Object.fromEntries(Object.entries(report.activities).filter(([k])=>k!=='review'))));
 console.log('Edition 2.0 cards: '+report.edition2Cards+'; legacy draft cards: '+report.legacyCards);

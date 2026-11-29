@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {buildActivities,explicitActorFields} from './dnd5e-activities.mjs';
-import {compareManaged,managedFields} from '../manager-sync.mjs';
+import {compareManaged,managedFields,localFields,encodeBaseline,decodeBaseline} from '../manager-sync.mjs';
 test('flat hit bonus and damage without double proficiency',()=>{
   const result=buildActivities('## Черты\n\n Зоркость. Преимущество на проверки.\n\n## Действия\n\n Клюв. +4 к попаданию, дист. 1,5 м, цель одна. Попадание: 4 (1к4+2) колющего урона.','bird');
   assert.equal(result.items.length,2);
@@ -21,4 +21,20 @@ test('never overwrite local edits, new fields or HP',()=>{
 test('parse original senses and skill total',()=>{
   const r=explicitActorFields(' Навыки                    Внимательность +3\n Чувства                   тёмное зрение 18 м, пасс. 13\n Языки                     Общий',{subtitle:'Малый зверь, нейтральный',abilities:{wis:{value:12}}});
   assert.equal(r.attributes.senses.darkvision,60);assert.equal(r.skills.prc.bonuses.check,'2');assert.equal(r.traits.languages.custom,'Общий');
+});
+
+test('real art may replace untouched placeholder but not custom portrait',()=>{
+  const base=managedFields('Actor',{name:'X',img:'icons/svg/mystery-man.svg',prototypeToken:{texture:{src:'icons/svg/mystery-man.svg'}}},{capture:true});
+  const newFields=managedFields('Actor',{name:'X',img:'modules/aeriya/assets/portrait.webp',prototypeToken:{texture:{src:'modules/aeriya/assets/token.webp'}}});
+  assert.deepEqual(compareManaged(base,{...base,img:'custom.webp'},newFields),{changes:['prototypeToken.texture.src'],conflicts:['img']});
+  assert.deepEqual(decodeBaseline(encodeBaseline(base)),base);
+});
+test('journal pages matched by import origin, never by display name',()=>{
+  const source={name:'Book',pages:[{_id:'abcd',type:'text',name:'Page',text:{content:'New'}}]};
+  const local={name:'Book',pages:[{_id:'efgh',flags:{aeriya:{syncPageId:'abcd'}},type:'text',name:'Page',text:{content:'Old'}}]};
+  const upstream=managedFields('JournalEntry',source);
+  const old=localFields(local,Object.keys(upstream));
+  assert.deepEqual(compareManaged(old,old,upstream).changes,['page.abcd.text.content']);
+  local.pages[0].text.content='Custom';
+  assert.deepEqual(compareManaged(old,localFields(local,Object.keys(upstream)),upstream).conflicts,['page.abcd.text.content']);
 });

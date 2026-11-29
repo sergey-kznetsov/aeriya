@@ -1,5 +1,7 @@
-// Pure reconciliation. No mutation unless a GM explicitly applies a preview.
+// Field-level reconciliation. Baselines are serialized to prevent dotted-key expansion.
 export const stable=v=>JSON.stringify(v===undefined?null:v);
+export const encodeBaseline=v=>JSON.stringify(v);
+export function decodeBaseline(v){try{return typeof v==='string'?JSON.parse(v):v??null;}catch{return null;}}
 export function compareManaged(baseline,local,upstream){
   const changes=[],conflicts=[];
   for(const field of Object.keys(upstream)){
@@ -10,22 +12,35 @@ export function compareManaged(baseline,local,upstream){
   }
   return {changes,conflicts};
 }
-export function managedFields(type,doc){
-  const get=path=>path.split('.').reduce((v,k)=>v?.[k],doc);
+const real=src=>typeof src==='string'&&src.startsWith('modules/aeriya/assets/');
+const get=(doc,path)=>path.split('.').reduce((v,k)=>v?.[k],doc);
+const pageId=p=>p.flags?.aeriya?.syncPageId??p._id;
+export function managedFields(type,doc,{capture=false}={}){
   const fields={name:doc.name};
-  const real=src=>typeof src==='string'&&src.startsWith('modules/aeriya/assets/');
   if(type==='Actor'){
-    fields['system.details.biography.value']=get('system.details.biography.value')??'';
-    if(real(doc.img))fields.img=doc.img;
-    const token=get('prototypeToken.texture.src');if(real(token))fields['prototypeToken.texture.src']=token;
+    fields['system.details.biography.value']=get(doc,'system.details.biography.value')??'';
+    if(capture||real(doc.img))fields.img=doc.img??'';
+    const token=get(doc,'prototypeToken.texture.src');if(capture||real(token))fields['prototypeToken.texture.src']=token??'';
   }else if(type==='Item'){
-    fields['system.description.value']=get('system.description.value')??'';
-    if(real(doc.img))fields.img=doc.img;
+    fields['system.description.value']=get(doc,'system.description.value')??'';
+    if(capture||real(doc.img))fields.img=doc.img??'';
+  }else if(type==='JournalEntry'){
+    for(const p of doc.pages??[]){
+      const key='page.'+pageId(p)+'.';
+      fields[key+'name']=p.name;
+      if(p.type==='text')fields[key+'text.content']=get(p,'text.content')??'';
+      if(p.type==='image'&&(capture||real(p.src)))fields[key+'src']=p.src??'';
+    }
   }
-  // Existing scenes, journal pages, statistics, items, HP, tokens, walls and ownership
-  // are intentionally not overwritten in the first version.
   return fields;
 }
 export function localFields(doc,keys){
-  return Object.fromEntries(keys.map(k=>[k,k.split('.').reduce((v,p)=>v?.[p],doc)]));
+  return Object.fromEntries(keys.map(k=>{
+    if(k.startsWith('page.')){
+      const [,id,...parts]=k.split('.');
+      const p=doc.pages?.find(p=>p.flags?.aeriya?.syncPageId===id);
+      return [k,p?get(p,parts.join('.')):undefined];
+    }
+    return [k,get(doc,k)];
+  }));
 }
