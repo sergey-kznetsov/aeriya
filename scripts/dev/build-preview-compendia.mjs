@@ -51,7 +51,13 @@ function add(g,doc,parts,source){
   doc._key='!'+packTypes[g.kind][1]+'!'+doc._id;
   doc.folder=folder(g,parts);
   doc.flags={...doc.flags,aeriya:{...doc.flags?.aeriya,sourcePath:source,reviewRequired:true}};
-  if(doc.pages)doc.pages=doc.pages.map((p,i)=>({...p,_id:id(doc._id+':page:'+i)}));
+  for(const field of ['pages','results','items','effects']){
+    if(!Array.isArray(doc[field]))continue;
+    doc[field]=doc[field].map((p,i)=>{
+      const childId=p._id||id(doc._id+':'+field+':'+i);
+      return {...p,_id:childId,_key:'!'+packTypes[g.kind][1]+'.'+field+'!'+doc._id+'.'+childId};
+    });
+  }
   g.docs.push(doc);
 }
 function journal(name,body){return {name,pages:[{name,type:'text',text:{format:1,content:mdToHtml(body,name)}}]};}
