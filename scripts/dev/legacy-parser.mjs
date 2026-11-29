@@ -548,5 +548,5 @@ class AeriyaContentBootstrap {
   }
 }
 
-Hooks.once("init", () => { AeriyaContentBootstrap.registerSettings(); });
-Hooks.once("ready", () => { AeriyaContentBootstrap.exposeApi(); });
+
+export { parseFrontmatter, extractH1Blocks, parseMetric, mdToHtml, buildActorData, actorFolderPath, parseTableActors, NPC_BATCH_PATHS, BESTIARY_BATCH_PATHS, TABLE_STATBLOCK_PATHS };

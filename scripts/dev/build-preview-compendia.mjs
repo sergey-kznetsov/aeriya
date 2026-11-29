@@ -1,0 +1,141 @@
+// Builds a review-only, native LevelDB module. Never touches Foundry user data.
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { compilePack, extractPack } from '@foundryvtt/foundryvtt-cli';
+import { parseFrontmatter, extractH1Blocks, parseMetric, mdToHtml, buildActorData, actorFolderPath, NPC_BATCH_PATHS, BESTIARY_BATCH_PATHS } from './legacy-parser.mjs';
+const root = process.cwd();
+const out = path.join(root, 'build', 'preview');
+const stage = path.join(out, 'source');
+const target = path.join(out, 'aeriya');
+const id = value => crypto.createHash('sha256').update(value).digest('hex').slice(0,16);
+const canonical = value => String(value ?? '').toLocaleLowerCase('ru').replace(/ё/g,'е').replace(/[^a-zа-я0-9]+/g,' ').trim();
+const read = p => fs.readFile(path.join(root,p),'utf8');
+const readJSON = async p => JSON.parse(await read(p));
+const exists = async p => { try { await fs.access(p); return true; } catch { return false; } };
+const walk = async dir => {
+  const entries = await fs.readdir(dir,{withFileTypes:true});
+  const result = [];
+  for(const entry of entries.sort((a,b)=>a.name.localeCompare(b.name))) {
+    const p = path.join(dir,entry.name);
+    if(entry.isDirectory()) result.push(...await walk(p));
+    else if(entry.isFile()) result.push(p);
+  }
+  return result;
+};
+const shardNames = {'middle-lands':'Срединные Земли','shadow-shard':'Теневой Осколок','scorching-shard':'Палящий Осколок','all':'Общие материалы','all-shards':'Общие материалы'};
+const regionNames = {'ash-steppe':'Пепельная Степь','black-whisper-forest':'Лес Чёрного Шёпота','icy-limit':'Ледяной Предел','burning-wastes':'Выжженные пустоши','burned-wasteland':'Выжженные пустоши','salt-deserts':'Соляные пустыни','fire-canyons':'Огненные каньоны','underground':'Подземный Предел','common':'Общие','all':'Общие'};
+const types = {city:'Города и поселения',region:'Регионы',faction:'Фракции',spirit:'Духи',npc:'НИПы — описания',monster:'Бестиарий — описания',item:'Предметы — описания',ritual:'Обычаи и ритуалы',rolltable:'Таблицы — описания',scene:'Локации — описания',handout:'Книги и материалы',adventure:'Приключения',statblock:'Блоки характеристик'};
+const packTypes = {journals:['JournalEntry','journal','Журналы'],npcs:['Actor','actors','НИПы'],monsters:['Actor','actors','Бестиарий'],tables:['RollTable','tables','Таблицы'],scenes:['Scene','scenes','Карты и сцены'],items:['Item','items','Предметы']};
+const groups = new Map(), report = {reviewOnly:true,counts:{},duplicates:[],skipped:[],missingMedia:[],source:'repository legacy content; not yet verified against edition 2.0'};
+function group(kind,shard) {
+  shard=shardNames[shard]?shard:'all';
+  const key=kind+'-'+shard;
+  if(!groups.has(key)) groups.set(key,{kind,shard,key,docs:[],folders:new Map(),names:new Set()});
+  return groups.get(key);
+}
+function folder(g,parts) {
+  let parent=null;
+  for(const name of parts.filter(Boolean).slice(0,3)){
+    const key=id(g.key+':folder:'+parent+':'+name);
+    if(!g.folders.has(key))g.folders.set(key,{_id:key,_key:'!folders!'+key,name,type:packTypes[g.kind][0],folder:parent,sorting:'a',sort:0,color:null});
+    parent=key;
+  }
+  return parent;
+}
+function add(g,doc,parts,source){
+  const k=canonical(doc.name)+'|'+parts.map(canonical).join('/');
+  if(g.names.has(k)){report.duplicates.push({pack:g.key,name:doc.name,source});return;}
+  g.names.add(k);
+  doc._id=id(g.key+':'+source+':'+doc.name);
+  doc._key='!'+packTypes[g.kind][1]+'!'+doc._id;
+  doc.folder=folder(g,parts);
+  doc.flags={...doc.flags,aeriya:{...doc.flags?.aeriya,sourcePath:source,reviewRequired:true}};
+  if(doc.pages)doc.pages=doc.pages.map((p,i)=>({...p,_id:id(doc._id+':page:'+i)}));
+  g.docs.push(doc);
+}
+function journal(name,body){return {name,pages:[{name,type:'text',text:{format:1,content:mdToHtml(body,name)}}]};}
+function getRegion(fm,source){return regionNames[fm.region]||regionNames[source.split('/')[3]]||'Без уточнения региона';}
+function shardOf(fm,source){return shardNames[fm.shard]?fm.shard:(source.includes('scorching-shard')?'scorching-shard':source.includes('shadow-shard')?'shadow-shard':source.includes('middle-lands')?'middle-lands':'all');}
+await fs.rm(out,{recursive:true,force:true});await fs.mkdir(stage,{recursive:true});await fs.mkdir(target,{recursive:true});
+for(const p of await walk(path.join(root,'content'))){
+  const source=path.relative(root,p).split(path.sep).join('/');
+  if(!source.endsWith('.md')||/(?:\/_indexes\/|\/_templates\/|\/actor-statblocks\/|\/README\.md$)/.test(source))continue;
+  const {fm,body,name}=parseFrontmatter(await read(source));
+  if(!fm.type||!fm.name)continue;
+  const shard=shardOf(fm,source), region=getRegion(fm,source);
+  add(group('journals',shard),journal(name,body),[types[fm.type]||'Другие материалы',region],source);
+  if(fm.type==='rolltable'){
+    const die=body.match(/\bd(\d+)\b/i);
+    const rows=[...body.matchAll(/^\|\s*(\d+)(?:\s*[-–]\s*(\d+))?\s*\|\s*([^|\n]+)\s*\|\s*$/gm)];
+    if(die&&rows.length){
+      const size=Number(die[1]), covered=new Set(), results=[];
+      for(const row of rows){
+        const lo=Number(row[1]),hi=Number(row[2]||row[1]);
+        if(lo<1||hi>size||hi<lo)continue;
+        for(let i=lo;i<=hi;i++)covered.add(i);
+        results.push({_id:id(source+':result:'+lo),type:'text',description:row[3].trim(),range:[lo,hi],weight:1,drawn:false});
+      }
+      if(covered.size===size&&results.reduce((n,r)=>n+r.range[1]-r.range[0]+1,0)===size)
+        add(group('tables',shard),{name,formula:'1d'+size,replacement:true,displayRoll:true,results},[region],source);
+      else report.skipped.push({source,reason:'incomplete or overlapping table; journal retained'});
+    }
+  }
+}
+// Existing authored actor statblocks: retain text, never invent missing CR/HP/AC.
+// Action automation is deliberately not generated from the old D&D 5e schema.
+for(const [kind,sources] of [['npcs',NPC_BATCH_PATHS],['monsters',BESTIARY_BATCH_PATHS]]){
+  for(const source of sources){
+    const {fm,body,name}=parseFrontmatter(await read(source));
+    const shard=shardOf(fm,source),region=getRegion(fm,source);
+    for(const block of extractH1Blocks(body,name)){
+      const hp=parseMetric(block.markdown,'ХП'), ac=parseMetric(block.markdown,'КД'), cr=parseMetric(block.markdown,'CR','КО','КД опасности');
+      if(!/\d/.test(hp)||!/\d/.test(ac)||!/\d/.test(cr)){
+        report.skipped.push({source,name:block.name,reason:'missing explicit HP/AC/CR'});
+        add(group('journals',shard),journal(block.name,block.markdown),[kind==='npcs'?'НИПы — описания':'Бестиарий — описания',region],source);
+        continue;
+      }
+      const actor=buildActorData(block,source,fm,null,new Map(),kind==='npcs'?'npc':'bestiary');
+      actor.items=[]; // source attacks remain in biography; no fabricated damage or bonuses
+      actor.flags.aeriya.manualActionsRequired=true;
+      report.missingMedia.push({source,name:block.name,kind:'token/portrait'});
+      add(group(kind,shard),actor,[region],source);
+    }
+  }
+}
+const media=await readJSON('assets/manifests/old-world-assets.json');
+for(const rec of media.cityScenes??[]){
+  const relative=String(rec.path??'').replace(/^modules\/aeriya\//,'');
+  if(rec.status!=='imported'||!relative.startsWith('assets/')||relative.includes('..')||!(await exists(path.join(root,relative)))){
+    report.missingMedia.push({name:rec.name,path:rec.path,kind:'scene'});continue;
+  }
+  const src='modules/aeriya/'+relative;
+  const dst=path.join(target,relative);await fs.mkdir(path.dirname(dst),{recursive:true});await fs.copyFile(path.join(root,relative),dst);
+  add(group('scenes',rec.shard),{name:rec.name,background:{src},width:1600,height:900,padding:0,grid:{type:0,size:100,distance:5,units:'ft'},tokenVision:false,fogExploration:false,navigation:false},['Иллюстрации локаций'],rec.id||relative);
+}
+const manifest=await readJSON('module.json');
+manifest.packs=[];const folders=new Map();
+for(const g of groups.values()){
+  if(!g.docs.length)continue;
+  const [type,,label]=packTypes[g.kind];
+  const src=path.join(stage,g.key),dst=path.join(target,'packs',g.key);
+  await fs.mkdir(src,{recursive:true});await fs.mkdir(path.dirname(dst),{recursive:true});
+  for(const doc of [...g.docs,...g.folders.values()])await fs.writeFile(path.join(src,doc._id+'.json'),JSON.stringify(doc,null,2));
+  await compilePack(src,dst);
+  const check=path.join(out,'roundtrip',g.key);
+  await extractPack(dst,check,{documentType:type});
+  const restored=(await walk(check)).filter(p=>p.endsWith('.json'));
+  const keys=new Set();
+  for(const p of restored){const doc=JSON.parse(await fs.readFile(p,'utf8'));keys.add(doc._id);}
+  for(const doc of g.docs)if(!keys.has(doc._id))throw new Error('Roundtrip lost '+doc.name);
+  manifest.packs.push({name:g.key,label:shardNames[g.shard]+' — '+label,path:'packs/'+g.key,type,system:type==='Actor'||type==='Item'?'dnd5e':undefined,private:true});
+  if(!folders.has(g.shard))folders.set(g.shard,[]);
+  folders.get(g.shard).push(g.key);
+  report.counts[g.key]={documents:g.docs.length,folders:g.folders.size};
+}
+manifest.packFolders=[{name:'Аэрия — предварительная сборка',sorting:'a',folders:[...folders].map(([shard,packs])=>({name:shardNames[shard],sorting:'a',packs}))}];
+await fs.writeFile(path.join(target,'module.json'),JSON.stringify(manifest,null,2));
+await fs.copyFile('LICENSE',path.join(target,'LICENSE'));
+await fs.writeFile(path.join(out,'audit.json'),JSON.stringify(report,null,2));
+console.log(JSON.stringify(report.counts,null,2));
+console.log('Review-only output: '+target);

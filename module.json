@@ -1,67 +1,30 @@
 {
   "id": "aeriya",
-  "title": "Aeria Core",
-  "description": "Модуль Foundry VTT для кампаний в мире Аэрии: лор, города, фракции, духи, бестиарий, квесты, атласы, дорожные байки, легенды, предания, предсказания и пророчества. Безопасный автоимпорт у GM: пользовательские сцены, токены, стены, заметки, плитки, актёры и журналы не удаляются обновлятором. Боевые правила, реакции и Token HUD не изменяются модулем.",
+  "title": "Аэрия — библиотека мира (предварительная сборка)",
+  "description": "Только библиотека мира. Никаких автоматических изменений сцен, актёров, правил боя или мира. Исходная сборка: содержание требует сверки с редакцией 2.0.",
   "authors": [
     {
       "name": "Сергей"
     }
   ],
-  "version": "0.3.24",
+  "version": "0.4.0",
   "compatibility": {
     "minimum": "13",
-    "verified": "13.350"
+    "verified": "13",
+    "maximum": "13"
   },
-  "system": [
-    "dnd5e"
-  ],
   "relationships": {
     "systems": [
       {
         "id": "dnd5e",
         "type": "system",
         "compatibility": {
+          "minimum": "5.0.0",
           "verified": "5.3.0"
         }
       }
     ]
   },
-  "esmodules": [
-    "scripts/aeriya-core.js",
-    "scripts/aeriya-content-importer.js",
-    "scripts/aeriya-world-protection.js",
-    "scripts/aeriya-book-scenes.js",
-    "scripts/aeriya-scene-cleanup.js",
-    "scripts/aeriya-external-bestiary-data-enoa.js",
-    "scripts/aeriya-external-bestiary-data-witcher.js",
-    "scripts/aeriya-external-bestiary-data-tpk-1.js",
-    "scripts/aeriya-external-bestiary-data-tpk-2.js",
-    "scripts/aeriya-external-bestiary-data-tpk-3.js",
-    "scripts/aeriya-external-bestiary.js",
-    "scripts/aeriya-actor-normalizer.js",
-    "scripts/aeriya-actor-ability-repair.js",
-    "scripts/aeriya-weather-macro.js",
-    "scripts/aeriya-calendar.js",
-    "scripts/aeriya-travel.js",
-    "scripts/aeriya-travel-roles.js",
-    "scripts/aeriya-travel-role-ui.js",
-    "scripts/aeriya-safe-content-guard.js"
-  ],
-  "styles": [
-    "styles/aeriya.css"
-  ],
-  "languages": [
-    {
-      "lang": "ru",
-      "name": "Русский",
-      "path": "lang/ru.json"
-    }
-  ],
   "packs": [],
-  "socket": true,
-  "url": "https://github.com/sergey-kznetsov/aeriya",
-  "manifest": "https://raw.githubusercontent.com/sergey-kznetsov/aeriya/main/module.json",
-  "download": "https://github.com/sergey-kznetsov/aeriya/archive/refs/heads/main.zip",
-  "readme": "README.md",
-  "changelog": "CHANGELOG.md"
+  "url": "https://github.com/sergey-kznetsov/aeriya"
 }

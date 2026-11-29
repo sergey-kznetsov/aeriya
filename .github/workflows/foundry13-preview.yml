@@ -1,0 +1,25 @@
+name: Foundry 13 preview compendia
+on:
+  push:
+    branches: [foundry13-clean-compendium]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm run preview:check
+      - run: npm run preview:build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aeriya-foundry13-preview
+          path: |
+            build/preview/aeriya/
+            build/preview/audit.json
+          if-no-files-found: error
